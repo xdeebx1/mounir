@@ -16,7 +16,10 @@ export const HERO = {
   place: "منشية النوبة، أسوان",
   cta: "شغّل الغنا",
   tag: "خلفية توضيحية — صورة مولّدة",
-  word: "منير",
+  // منـــير — U+0645 U+0646 U+0640 U+0640 U+0640 U+064A U+0631. The three tatweels
+  // (U+0640) are what make the wordmark wide, as on the board. An editor that
+  // normalises Arabic will silently eat them and the word goes narrow again.
+  word: "منـــير",
 };
 
 export type Song = { n: string; title: string; album: string; year: string };

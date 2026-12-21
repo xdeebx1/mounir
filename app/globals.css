@@ -574,7 +574,7 @@ body{padding-bottom:clamp(36px,4vw,60px)}
 /* portrait shadow: keep the blur inside the filter region so its edge never
    shows as a band across the headline, and fade the feet without turning the
    shadow into a rectangle */
-.hero-portrait{-webkit-mask-image:linear-gradient(to bottom,#000 86%,rgb(0 0 0/.35) 96%,transparent 100%);mask-image:linear-gradient(to bottom,#000 86%,rgb(0 0 0/.35) 96%,transparent 100%)}
+
 .hero-portrait img{filter:drop-shadow(0 16px 28px rgb(0 0 0 / .38))}
 
 /* a track with no recording: no control at all, just a quiet line */
@@ -591,9 +591,9 @@ body{padding-bottom:clamp(36px,4vw,60px)}
    the headline under his shoulder. This block is the authority: wordmark huge
    and centred behind him, headline bottom right clear of him, dates bottom
    centre, pill bottom left, credit bottom right. ---- */
-.hero-word{position:absolute;inset-inline:0;top:auto;bottom:40%;display:flex;justify-content:center;align-items:flex-end;font-family:"Thmanyah Serif Display",serif;font-weight:900;color:var(--sun);font-size:clamp(140px,20.8vw,320px);line-height:.78;letter-spacing:-.035em;opacity:.97;pointer-events:none;white-space:nowrap;z-index:1;overflow:visible}
-.hero-word span{display:block;transform:scaleX(1.87);transform-origin:center bottom}
-.hero-portrait{position:absolute;inset-inline-start:auto;inset-inline-end:auto;left:49.4%;right:auto;transform:translateX(-50%);bottom:28%;height:47%;z-index:2;display:flex;align-items:flex-end;justify-content:center;-webkit-mask-image:linear-gradient(to bottom,#000 84%,rgb(0 0 0/.5) 95%,transparent 100%);mask-image:linear-gradient(to bottom,#000 84%,rgb(0 0 0/.5) 95%,transparent 100%)}
+.hero-word{position:absolute;inset-inline:0;top:auto;bottom:34%;display:flex;justify-content:center;align-items:flex-end;font-family:"Thmanyah Serif","Thmanyah Serif Display",serif;font-weight:900;color:#feab00;font-size:clamp(104px,25vw,390px);letter-spacing:-.04em;line-height:.9;white-space:nowrap;text-shadow:0 22px 60px rgb(0 0 0 / .35);opacity:1;pointer-events:none;z-index:1;overflow:visible}
+.hero-word span{display:block;transform:scaleX(1.02);transform-origin:center bottom}
+.hero-portrait{position:absolute;inset-inline-start:auto;inset-inline-end:auto;left:49.4%;right:auto;transform:translateX(-50%);bottom:28%;height:47%;z-index:2;display:flex;align-items:flex-end;justify-content:center;}
 .hero-inner{position:absolute;inset-inline:0;bottom:14.3%;top:auto;padding-top:0;padding-bottom:0;z-index:3;display:grid;grid-template-columns:minmax(0,34%) 1fr;align-items:end;gap:clamp(20px,3vw,48px);padding-inline-start:7%;padding-inline-end:0;margin:0;max-width:none}
 .hero-head{grid-column:1;text-align:right}
 .hero h1{font-size:clamp(26px,3vw,50px);line-height:1.16;letter-spacing:-.02em;margin:0;max-width:24ch}
@@ -610,9 +610,12 @@ body{padding-bottom:clamp(36px,4vw,60px)}
 
 /* ---- hero, phone: follow the phone board, not a squeezed desktop ---- */
 @media (max-width:900px){
-  .hero-word{inset-inline:0;top:4%;bottom:auto;transform:none;font-size:clamp(82px,22vw,120px)}
-  .hero-word span{transform:scaleX(1.32)}
-  .hero-portrait{inset-inline-start:auto;inset-inline-end:auto;left:50%;right:auto;transform:translateX(-50%);bottom:33%;height:46%}
+  .hero-word{inset-inline:0;top:11.5%;bottom:auto;transform:none;font-size:clamp(84px,29vw,150px)}
+  .hero-word span{transform:scaleX(1.02)}
+  /* the phone hero is one baked frame: figure and scene composited off-site,
+     so there is no transparent box for the edges to show through. */
+  .hero-bg{background-image:url("/img/hero-phone.jpg");background-position:center}
+  .hero-portrait{display:none}
   .hero-inner{position:absolute;inset-inline:0;top:70%;bottom:auto;display:block;padding:0 var(--gutter);margin:0}
   .hero-head{text-align:right}
   .hero h1{font-size:clamp(24px,7.2vw,34px);line-height:1.2;max-width:none}
