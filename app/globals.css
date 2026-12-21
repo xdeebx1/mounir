@@ -818,8 +818,8 @@ body:has(.dockstrip){padding-bottom:96px}
 .hl--boats{z-index:2;transform:translateX(calc(4% * var(--p)))}
 .hl--housesL{z-index:3;transform:translateY(calc(1.2% * var(--p)))}
 .hl--housesR{z-index:3;transform:translateY(calc(1.6% * var(--p)))}
-.hl--portrait{z-index:4;transform:translateY(calc(9% * var(--p))) scale(calc(1 + .04 * var(--p)))}
-.hl--wordmark{z-index:5;transform:translateY(calc(-1.5% * var(--p)))}
+.hl--portrait{z-index:5;transform:translateY(calc(9% * var(--p))) scale(calc(1 + .04 * var(--p)))}
+.hl--wordmark{z-index:4;transform:translateY(calc(-1.5% * var(--p)))}
 .hl--crown{z-index:6;transform:translateY(calc(9% * var(--p))) scale(calc(1 + .04 * var(--p)))}
 .hl--wall{z-index:7}
 .hl--sky{left:0.0000%;top:0.0000%;width:100.0000%;height:100.0000%}
