@@ -39,7 +39,7 @@ export const FILMS: Film[] = [
     meta: "٣٧ ثانية · ٢٠٢٦ · ملوّن",
     seconds: 37.77,
     src: at("sawtak-hekaya.mp4"),
-    poster: at("sawtak-hekaya.jpg"),
+    poster: at("sawtak-hekaya-field.jpg"),
     quote: "من طفولتنا.. وساكن في قلوبنا",
     where: "من آخر الفيلم، مكتوب جوه الصورة.",
   },
