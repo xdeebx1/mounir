@@ -20,9 +20,10 @@ type State = {
   failed: boolean;
   /** the browser refused play() without a gesture; the file is fine */
   blocked: boolean;
+  volume: number;
 };
 
-let state: State = { track: null, playing: false, elapsed: 0, duration: 0, failed: false, blocked: false };
+let state: State = { track: null, playing: false, elapsed: 0, duration: 0, failed: false, blocked: false, volume: 1 };
 const listeners = new Set<(s: State) => void>();
 let audio: HTMLAudioElement | null = null;
 
@@ -79,6 +80,20 @@ export function toggle() {
       .then(() => emit({ playing: true, blocked: false }))
       .catch(() => emit({ blocked: true, playing: false }));
   }
+}
+
+/** Jump to a point in the track, 0..1. */
+export function seek(ratio: number) {
+  if (!audio || !state.duration) return;
+  audio.currentTime = Math.min(1, Math.max(0, ratio)) * state.duration;
+  emit({ elapsed: audio.currentTime });
+}
+
+/** 0..1 */
+export function setVolume(v: number) {
+  const vol = Math.min(1, Math.max(0, v));
+  if (audio) audio.volume = vol;
+  emit({ volume: vol });
 }
 
 /** Close the dock: stop the sound and forget the track. */

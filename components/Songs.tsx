@@ -1,11 +1,13 @@
 import { SONGS, SONGS_META } from "@/lib/content";
 import { getManifest } from "@/lib/audio";
 import { buildIndex, trackByTitle } from "@/lib/tracks";
-import SongsList, { type SongRow } from "@/components/SongsList";
+import SongSearch, { type SongRow } from "@/components/SongSearch";
 
-/* The design side's songs section. Two things are ours and both come from the
-   catalogue, not from the copy: each row links to the album page it actually
-   lives on, and each row plays its own file when the manifest has one. */
+/* The songs he knows first, then the rest of the curated list. Every row takes
+   its album and its file from the catalogue, and the search box reads the whole
+   library from /songs.json. */
+const FAMOUS = ["يا حمام", "علي صوتك بالغنا", "الليلة يا سمرا", "حدوتة مصرية", "شبابيك", "لو بطلنا نحلم"];
+
 export default async function Songs() {
   const manifest = await getManifest();
   const index = buildIndex(manifest.entries);
@@ -22,6 +24,12 @@ export default async function Songs() {
     };
   });
 
+  const rank = (title: string) => {
+    const i = FAMOUS.findIndex((f) => title.includes(f));
+    return i === -1 ? FAMOUS.length + 1 : i;
+  };
+  const ordered = [...rows].sort((a, b) => rank(a.title) - rank(b.title));
+
   return (
     <section className="sec songs dz" id="songs">
       <div className="wrap">
@@ -34,7 +42,7 @@ export default async function Songs() {
           <div className="rule" />
         </div>
         <p className="songs__hint">{SONGS_META.hint}</p>
-        <SongsList rows={rows} />
+        <SongSearch rows={ordered} />
       </div>
     </section>
   );
