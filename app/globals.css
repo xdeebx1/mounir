@@ -891,6 +891,9 @@ body:has(.dockstrip){padding-bottom:96px}
 .home__films .film h2{font-size:clamp(26px,3.6vw,46px)}
 .home__films .film+.film{margin-top:clamp(44px,6vw,76px)}
 .home__films .film__stage{margin-top:clamp(20px,3vw,34px)}
+/* the band is the poster and the player; the words belong to the film page,
+   and hiding them here keeps the three cards the same height at every width */
+.home__films .film__quote{display:none}
 
 @media (max-width:560px){
   .film__meta{padding-bottom:0}
@@ -910,8 +913,15 @@ body:has(.dockstrip){padding-bottom:96px}
   .home__films .film__meta{font-size:12px;padding-bottom:0}
   .home__films .film__rule{margin-top:12px}
   .home__films .film__stage{margin-top:14px}
-  .home__films .film__quote,.home__films .film__sound{display:none}
+  .home__films .film__sound{display:none}
   .home__films .film__bar{gap:10px;margin-top:10px;padding-top:10px}
   .home__films .film__foot{padding-top:8px;font-size:12px}
   .home__films .film__time{font-size:12px}
+}
+
+/* three across but narrow: the play disc and the line under the frame follow
+   the card down, so neither crowds a 260-320px frame; 1440 is untouched */
+@media (min-width:901px) and (max-width:1099px){
+  .home__films .film__play{width:48px;height:48px}
+  .home__films .film__foot{font-size:11px}
 }
