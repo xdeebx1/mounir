@@ -49,6 +49,9 @@ export const SONGS: Song[] = [
   { n: "٢٢", title: "كان فاضل", album: "طعم البيوت", year: "٢٠٠٨" },
   { n: "٢٣", title: "لما النسيم", album: "أنا قلبي مساكن شعبية", year: "٢٠٠١" },
   { n: "٢٤", title: "طاق طاقية", album: "وطن", year: "٢٠١٨" },
+  { n: "٢٥", title: "بره الشبابيك", album: "شوكولاتة", year: "١٩٨٩" },
+  { n: "٢٦", title: "سحر المغنى (مع أميرة)", album: "الطول واللون والحرية", year: "١٩٩٢" },
+  { n: "٢٧", title: "نيجري بيه", album: "طعم البيوت", year: "٢٠٠٨" },
 ];
 
 export const SONGS_META = {
