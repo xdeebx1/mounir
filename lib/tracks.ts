@@ -18,10 +18,19 @@ export type TrackEntry = {
   title: string;
   /** absolute audio URL from the manifest, when the file exists */
   src?: string;
+  /** the album ships as one continuous recording under this file */
+  continuous?: boolean;
 };
 
 export const trackId = (albumNo: number, no: number): string =>
   `${albumNo}-${String(no).padStart(2, "0")}`;
+
+/** Manifest spellings that are not a spelling of the catalogue title. */
+const ALIASES: Record<string, string[]> = {
+  "قلب الحياة": ["سر الحياة"],
+  "يا لا للي": ["اه يا لالي", "آه يا لالي", "يا لا لالى"],
+  "سيه سيه": ["سيا سيا"],
+};
 
 const norm = (s: string): string =>
   s
@@ -32,17 +41,35 @@ const norm = (s: string): string =>
     .replace(/[^\p{L}\p{N}]/gu, "")
     .toLowerCase();
 
+const aliasOf = (catalogueTitle: string, manifestTitle: string): boolean =>
+  (ALIASES[catalogueTitle] ?? []).some((a) => norm(a) === norm(manifestTitle));
+
+/** Manifest album names → catalogue album number, matched on either title. */
+const ALBUM_NO = new Map<string, number>();
+for (const a of ALBUMS) {
+  ALBUM_NO.set(norm(a.title), a.n);
+  ALBUM_NO.set(norm(a.fullTitle), a.n);
+}
+
+const albumNoOf = (e: ManifestEntry): number | undefined =>
+  e.albumNo ?? (e.albumTitle ? ALBUM_NO.get(norm(e.albumTitle)) : undefined);
+
 function matchFor(album: CatalogueAlbum, no: number, title: string, entries: ManifestEntry[]) {
   const id = trackId(album.n, no);
   return (
     entries.find((e) => e.id === id) ??
-    entries.find((e) => e.albumNo === album.n && e.no === no) ??
+    entries.find((e) => albumNoOf(e) === album.n && e.no === no) ??
+    entries.find((e) => e.no === no && e.albumTitle && norm(e.albumTitle) === norm(album.title)) ??
     entries.find(
-      (e) => e.no === no && e.albumTitle && norm(e.albumTitle) === norm(album.title)
+      (e) =>
+        e.no === no &&
+        e.title &&
+        (norm(e.title) === norm(title) || aliasOf(title, e.title))
     ) ??
-    entries.find(
-      (e) => !e.albumNo && !e.albumTitle && e.title && norm(e.title) === norm(title)
-    )
+    entries.find((e) => e.title && norm(e.title) === norm(title)) ??
+    entries.find((e) => e.title && aliasOf(title, e.title)) ??
+    // a continuous album file may carry no track number at all
+    entries.find((e) => e.continuous && albumNoOf(e) === album.n)
   );
 }
 
@@ -60,6 +87,7 @@ export function buildIndex(entries: ManifestEntry[]): TrackEntry[] {
         no: t.no,
         title: t.title,
         src: hit?.url,
+        continuous: hit?.continuous || undefined,
       });
     }
   }

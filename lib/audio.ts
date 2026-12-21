@@ -26,6 +26,8 @@ export type ManifestEntry = {
   title?: string;
   /** absolute URL, or a path relative to AUDIO_BASE_URL */
   url?: string;
+  /** one file holds the whole album as a continuous recording */
+  continuous?: boolean;
 };
 
 export type AudioManifest = { entries: ManifestEntry[] };
@@ -50,9 +52,10 @@ function normalise(row: Record<string, unknown>): ManifestEntry | null {
   const url = str(row.url) ?? str(row.src) ?? str(row.audio_url) ?? str(row.file);
   const id = str(row.id) ?? str(row.track_id);
   const albumNo = num(row.album_no ?? row.albumNo ?? row.album_number);
-  const no = num(row.track_no ?? row.trackNo ?? row.no ?? row.position);
+  const no = num(row.track_no ?? row.trackNo ?? row.track ?? row.no ?? row.position);
   const title = str(row.title_ar) ?? str(row.title) ?? str(row.name);
   const albumTitle = str(row.album_title) ?? str(row.album) ?? str(row.album_ar);
+  const continuous = row.continuous_album === true || row.continuous === true;
   if (!id && !albumNo && !albumTitle && !title) return null;
   return {
     id,
@@ -61,6 +64,7 @@ function normalise(row: Record<string, unknown>): ManifestEntry | null {
     no,
     title,
     url: url ? resolveUrl(url) : undefined,
+    continuous: continuous || undefined,
   };
 }
 

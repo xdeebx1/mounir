@@ -8,6 +8,8 @@ export type AlbumTrack = {
   hasFile: boolean;
   src?: string;
   note?: string;
+  /** the whole album in one file */
+  continuous?: boolean;
 };
 
 export type AlbumDetail = {
@@ -20,6 +22,10 @@ export type AlbumDetail = {
   meta?: string;
   lede?: string;
   tracks: AlbumTrack[];
+  /** how many songs the album has, whatever the file layout */
+  songCount: number;
+  /** one continuous recording instead of one file per song */
+  continuous: boolean;
   complete: boolean;
 };
 
@@ -43,19 +49,47 @@ const NOTES: Record<string, string> = {
   "3:8": "أغنية نوبية جابت لمنير جمهور جديد",
 };
 
-/** Tracks a source we hold says no recording of exists. */
+/** Tracks a source we hold says no recording of exists — never a play button. */
 const NO_RECORDING = new Set(["3:4"]);
 
 function build(a: CatalogueAlbum, entries: ManifestEntry[]): AlbumDetail {
   const index = buildIndex(entries).filter((t) => t.albumNo === a.n);
+  const cont = index.find((t) => t.continuous && t.src);
+
+  if (cont) {
+    return {
+      slug: a.slug,
+      title: a.title,
+      year: a.year,
+      img: a.cover ?? undefined,
+      designed: a.designed,
+      noCover: a.noCover,
+      meta: META[a.n],
+      lede: LEDE[a.n],
+      songCount: a.tracks.length,
+      continuous: true,
+      tracks: [
+        {
+          no: 1,
+          title: "الألبوم كامل — تسجيل متصل",
+          note: `${ar(a.tracks.length)} أغانٍ في تسجيل واحد متصل`,
+          hasFile: true,
+          src: cont.src,
+          continuous: true,
+        },
+      ],
+      complete: true,
+    };
+  }
+
   const tracks: AlbumTrack[] = a.tracks.map((t) => {
     const key = `${a.n}:${t.no}`;
-    const src = index.find((x) => x.no === t.no)?.src;
+    const src = NO_RECORDING.has(key) ? undefined : index.find((x) => x.no === t.no)?.src;
     return {
       no: t.no,
       title: t.title,
       note: NOTES[key] ?? t.note ?? "",
-      hasFile: Boolean(src) || !NO_RECORDING.has(key),
+      hasFile: Boolean(src),
       src,
     };
   });
@@ -69,6 +103,8 @@ function build(a: CatalogueAlbum, entries: ManifestEntry[]): AlbumDetail {
     noCover: a.noCover,
     meta: META[a.n],
     lede: LEDE[a.n],
+    songCount: a.tracks.length,
+    continuous: false,
     tracks,
     complete: tracks.length > 0,
   };
@@ -84,6 +120,7 @@ export function allAlbumSlugs(): string[] {
 }
 
 export const countLine = (d: AlbumDetail): string => {
+  if (d.continuous) return `${ar(d.songCount)} أغانٍ في تسجيل واحد متصل`;
   const playable = d.tracks.filter((t) => t.hasFile).length;
-  return `${ar(d.tracks.length)} أغانٍ، ${ar(playable)} متاحة للاستماع`;
+  return `${ar(d.songCount)} أغانٍ، ${ar(playable)} متاحة للاستماع`;
 };

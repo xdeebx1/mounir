@@ -561,3 +561,7 @@ body{padding-bottom:clamp(36px,4vw,60px)}
    shadow into a rectangle */
 .hero-portrait{-webkit-mask-image:linear-gradient(to bottom,#000 86%,rgb(0 0 0/.35) 96%,transparent 100%);mask-image:linear-gradient(to bottom,#000 86%,rgb(0 0 0/.35) 96%,transparent 100%)}
 .hero-portrait img{filter:drop-shadow(0 16px 28px rgb(0 0 0 / .38))}
+
+/* a track with no recording: no control at all, just a quiet line */
+.trk-none{font-size:11.5px;color:var(--ink-3);justify-self:start;white-space:nowrap}
+.trk--off .trk-main b{font-weight:500}

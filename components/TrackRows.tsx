@@ -53,7 +53,7 @@ export function TrackRows({ album }: { album: AlbumDetail }) {
                 )}
               </button>
             ) : (
-              <span className="trk-play trk-play--off" aria-hidden />
+              <span className="trk-none">التسجيل غير متاح</span>
             )}
           </div>
         );

@@ -10,7 +10,7 @@
  */
 export const AUDIO_BASE_URL =
   process.env.NEXT_PUBLIC_AUDIO_BASE_URL ??
-  "https://cdn.jsdelivr.net/gh/xdeebx1/mounir-media@main/audio";
+  "https://cdn.jsdelivr.net/gh/xdeebx1/mounir-media@main";
 
 /** Where the manifest that maps each song to its file lives. */
 export const AUDIO_MANIFEST_URL = `${AUDIO_BASE_URL}/manifest.json`;
