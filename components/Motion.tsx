@@ -18,8 +18,13 @@ export default function Motion() {
 
     const hero = document.querySelector(".hero");
     if (!reduce) {
+      // Two frames: one so the start state (opacity 0, translateY) is painted,
+      // the next so the class that ends it lands after that paint. Adding both
+      // in the same frame paints only the end state and the transition never
+      // runs — which is exactly how the entrance was disappearing.
       root.dataset.motion = "on";
-      requestAnimationFrame(() => hero?.classList.add("is-in"));
+      void hero?.getBoundingClientRect();
+      requestAnimationFrame(() => requestAnimationFrame(() => hero?.classList.add("is-in")));
     } else {
       hero?.classList.add("is-in");
     }
