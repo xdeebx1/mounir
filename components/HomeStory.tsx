@@ -1,4 +1,6 @@
 import { HOME_STORY } from "@/lib/home-story";
+import { FILMS } from "@/lib/film";
+import FilmBlock from "@/components/FilmBlock";
 
 /* The home page's own scroll: three beats of his story in the site's type, the
    same word-by-word ink the الحكاية page uses. The death comes first, then the
@@ -25,6 +27,15 @@ export default function HomeStory() {
                 </span>
               )).reduce<React.ReactNode[]>((acc, node, i) => (i ? [...acc, " ", node] : [node]), [])}
             </p>
+          ))}
+        </div>
+
+        {/* The two films, in the order he put them: the black-and-white one
+            first. Each is contained at its own 848 and starts only on a click. */}
+        <div className="home__films">
+          <span className="eyebrow">الفيلم</span>
+          {FILMS.map((f) => (
+            <FilmBlock key={f.slug} film={f} />
           ))}
         </div>
 
