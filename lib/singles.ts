@@ -20,20 +20,20 @@ const EVENT_NOTE = "تسجيل احتفالية «مصر وطن السلام» �
  * back to the neutral placeholder in the list rather than borrowing anything.
  */
 const COVERS: Record<string, string> = {
-  "سيكر": "/img/singles/sekr.jpg",
-  "يسألوا عنك": "/img/singles/yesaalo-3ank.jpg",
-  "حراس الحياة / فلسطيني (مع فنانين)": "/img/singles/harres-el-hayah.jpg",
-  "الذوق العالي": "/img/singles/el-zoua-el-aaly.jpg",
-  "رمضاننا معاك": "/img/singles/ramadanna.jpg",
-  "في حته لوحدي": "/img/singles/fi-hetta-lwahdi.jpg",
-  "تِعب (تتر حد أقصى)": "/img/singles/taab.jpg",
-  "Bet3ally (بتعلي)": "/img/singles/bet3ally.jpg",
-  "Makani (feat. Mohamed Mounir)": "/img/singles/makani.jpg",
-  "Kalam Forsan (feat. Mohamed Mounir)": "/img/singles/kalam-forsan.jpg",
-  "Ben El Benen": "/img/singles/ben-el-benen.jpg",
-  "Ana Allazy": "/img/singles/ana-allazy.jpg",
-  "Malamehna": "/img/singles/malamehna.jpg",
-  "ضيّ (من فيلم سيرة أهل الضيّ)": "/img/singles/daye.jpg",
+  "سيكر": "/img/singles/sekr.webp",
+  "يسألوا عنك": "/img/singles/yesaalo-3ank.webp",
+  "حراس الحياة / فلسطيني (مع فنانين)": "/img/singles/harres-el-hayah.webp",
+  "الذوق العالي": "/img/singles/el-zoua-el-aaly.webp",
+  "رمضاننا معاك": "/img/singles/ramadanna.webp",
+  "في حته لوحدي": "/img/singles/fi-hetta-lwahdi.webp",
+  "تِعب (تتر حد أقصى)": "/img/singles/taab.webp",
+  "Bet3ally (بتعلي)": "/img/singles/bet3ally.webp",
+  "Makani (feat. Mohamed Mounir)": "/img/singles/makani.webp",
+  "Kalam Forsan (feat. Mohamed Mounir)": "/img/singles/kalam-forsan.webp",
+  "Ben El Benen": "/img/singles/ben-el-benen.webp",
+  "Ana Allazy": "/img/singles/ana-allazy.webp",
+  "Malamehna": "/img/singles/malamehna.webp",
+  "ضيّ (من فيلم سيرة أهل الضيّ)": "/img/singles/daye.webp",
 };
 
 /**

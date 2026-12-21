@@ -1,3 +1,22 @@
+import Link from "next/link";
+
+/* The design's albums block. Every sleeve opens the album page it belongs to:
+   the slugs below are the catalogue's own, so a cover and its album can never
+   point at different places. */
+const SLEEVES = [
+  { slug: "1", title: "علموني عنيكي", year: "١٩٧٧", designed: true },
+  { slug: "2", title: "بنتولد", year: "١٩٧٨", designed: true },
+  { slug: "4", title: "إتكلمي", year: "١٩٨٣", cover: "/img/covers/اتكلمي.webp" },
+  { slug: "5", title: "بريء", year: "١٩٨٦", cover: "/img/covers/برئ.webp" },
+  { slug: "6", title: "وسط الدايرة", year: "١٩٨٧", cover: "/img/covers/وسط_الدايرة.webp" },
+  { slug: "7", title: "شيكولاتة", year: "١٩٨٩", cover: "/img/covers/شوكولاتة.webp" },
+  { slug: "10", title: "أسامينا", year: "١٩٩١ — مجمّع", designed: true },
+  { slug: "14", title: "الطول واللون والحرية", year: "١٩٩٢", cover: "/img/covers/الطول.webp" },
+  { slug: "15", title: "إفتح قلبك", year: "١٩٩٤", cover: "/img/covers/افتح_قلبك.webp" },
+  { slug: "19", title: "الفرحة", year: "١٩٩٩", designed: true },
+  { slug: "20", title: "في عشق البنات", year: "٢٠٠٠", cover: "/img/covers/عشق_البنات.webp" },
+];
+
 export default function AlbumsSec() {
   return (
 <section className="sec albums" id="albums">
@@ -13,7 +32,7 @@ export default function AlbumsSec() {
 
       <div className="album-hero">
         <div className="sleeve has-cover">
-          <img src="/img/covers/شبابيك.jpg" alt="غلاف ألبوم شبابيك ١٩٨١" />
+          <img src="/img/covers/شبابيك.webp" alt="غلاف ألبوم شبابيك ١٩٨١" loading="lazy" decoding="async" />
           <span className="y">١٩٨١ — الألبوم اللي غيّر الحكاية</span>
           <span className="t">شبابيك</span>
         </div>
@@ -28,18 +47,25 @@ export default function AlbumsSec() {
       </div>
 
       <div className="sleeves">
-        <a className="design" href="#albums"><span className="badge">غلاف تصميمي</span><b>علموني عنيكي</b><i>١٩٧٧</i></a>
-        <a className="design" href="#albums"><span className="badge">غلاف تصميمي</span><b>بنتولد</b><i>١٩٧٨</i></a>
-        <a className="real" href="#albums"><img src="/img/covers/اتكلمي.jpg" alt="غلاف ألبوم إتكلمي ١٩٨٣" /><b>إتكلمي</b><i>١٩٨٣</i></a>
-        <a className="real" href="#albums"><img src="/img/covers/برئ.jpg" alt="غلاف ألبوم بريء ١٩٨٦" /><b>بريء</b><i>١٩٨٦</i></a>
-        <a className="real" href="#albums"><img src="/img/covers/وسط_الدايرة.jpg" alt="غلاف ألبوم وسط الدايرة ١٩٨٧" /><b>وسط الدايرة</b><i>١٩٨٧</i></a>
-        <a className="real" href="#albums"><img src="/img/covers/شوكولاتة.jpg" alt="غلاف ألبوم شيكولاتة ١٩٨٩" /><b>شيكولاتة</b><i>١٩٨٩</i></a>
-        <a className="design" href="#albums"><span className="badge">غلاف تصميمي</span><b>أسامينا</b><i>١٩٩١ — مجمّع</i></a>
-        <a className="real" href="#albums"><img src="/img/covers/الطول.jpg" alt="غلاف ألبوم الطول واللون والحرية ١٩٩٢" /><b>الطول واللون والحرية</b><i>١٩٩٢</i></a>
-        <a className="real" href="#albums"><img src="/img/covers/افتح_قلبك.jpg" alt="غلاف ألبوم إفتح قلبك ١٩٩٤" /><b>إفتح قلبك</b><i>١٩٩٤</i></a>
-        <a className="design" href="#albums"><span className="badge">غلاف تصميمي</span><b>الفرحة</b><i>١٩٩٩</i></a>
-        <a className="real" href="#albums"><img src="/img/covers/عشق_البنات.jpg" alt="غلاف ألبوم في عشق البنات ٢٠٠٠" /><b>في عشق البنات</b><i>٢٠٠٠</i></a>
-        <a className="more" href="#albums"><b>والباقي كمان</b><i>الألبومات كلها</i></a>
+        {SLEEVES.map((s) =>
+          s.cover ? (
+            <Link className="real" href={`/album/${s.slug}`} key={s.slug}>
+              <img src={s.cover} alt={`غلاف ألبوم ${s.title} ${s.year}`} loading="lazy" decoding="async" />
+              <b>{s.title}</b>
+              <i>{s.year}</i>
+            </Link>
+          ) : (
+            <Link className="design" href={`/album/${s.slug}`} key={s.slug}>
+              <span className="badge">غلاف تصميمي</span>
+              <b>{s.title}</b>
+              <i>{s.year}</i>
+            </Link>
+          )
+        )}
+        <Link className="more" href="/albums">
+          <b>والباقي كمان</b>
+          <i>الألبومات كلها</i>
+        </Link>
       </div>
     </div>
   </section>

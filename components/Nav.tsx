@@ -1,53 +1,50 @@
 "use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { NAV_LINKS } from "@/lib/nav";
 
-/* Markup, class names and the aria-current triangle are the design side's own
-   nav (see app/hero-design.css). Only the hrefs are ours. */
-const LINKS = [
-  { id: "life", label: "الحكاية", side: "start" },
-  { id: "albums", label: "الألبومات", side: "start" },
-  { id: "stage", label: "السينما", side: "end" },
-  { id: "road", label: "المشوار", side: "end" },
-  { id: "words", label: "كلامه", side: "end" },
-];
-
+/* Markup and class names are the design side's own nav. What changed with the
+   per-page split: the links are routes, the triangle marks the page you are on,
+   and off the hero the bar carries its own navy ground so white text never sits
+   on a cream section. */
 export default function Nav() {
-  const [active, setActive] = useState("life");
+  const pathname = usePathname() || "/";
+  const home = pathname === "/";
+  const [past, setPast] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const els = LINKS.map((n) => document.getElementById(n.id)).filter(Boolean) as HTMLElement[];
-    if (!els.length) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(e.target.id);
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
+    if (!home) return;
+    const onScroll = () => setPast(window.scrollY > window.innerHeight * 0.72);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [home]);
 
-  const link = (n: (typeof LINKS)[number]) => (
-    <a key={n.id} href={`/#${n.id}`} aria-current={active === n.id ? "true" : undefined}>
+  useEffect(() => setOpen(false), [pathname]);
+
+  const solid = !home || past;
+  const isOn = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+
+  const link = (n: (typeof NAV_LINKS)[number]) => (
+    <Link key={n.href} href={n.href} aria-current={isOn(n.href) ? "page" : undefined}>
       {n.label}
-    </a>
+    </Link>
   );
 
   return (
-    <header className="nb dz">
+    <header className={`nb dz${solid ? " nb--solid" : ""}`}>
       <div className="nb__in">
         <nav className="nb__side" aria-label="الأقسام">
-          {LINKS.filter((l) => l.side === "start").map(link)}
+          {NAV_LINKS.filter((l) => l.side === "start").map(link)}
         </nav>
-        <a className="nb__logo" href="#top" aria-label="محمد منير، الرئيسية">
+        <Link className="nb__logo" href="/" aria-label="محمد منير، الرئيسية">
           <b>منير</b>
           <i>الكينج</i>
-        </a>
+        </Link>
         <nav className="nb__side nb__side--end" aria-label="الأقسام">
-          {LINKS.filter((l) => l.side === "end").map(link)}
+          {NAV_LINKS.filter((l) => l.side === "end").map(link)}
         </nav>
         <button className="nb__menu" aria-label="افتح القايمة" onClick={() => setOpen(true)}>
           <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true">
@@ -57,9 +54,12 @@ export default function Nav() {
       </div>
       {open && (
         <div className="mobilemenu" role="dialog" aria-modal="true">
-          {LINKS.map((l) => (
-            <a key={l.id} href={`/#${l.id}`} onClick={() => setOpen(false)}>{l.label}</a>
+          {NAV_LINKS.map((l) => (
+            <Link key={l.href} href={l.href} aria-current={isOn(l.href) ? "page" : undefined}>
+              {l.label}
+            </Link>
           ))}
+          <Link href="/sources">المصادر</Link>
           <button className="pill" onClick={() => setOpen(false)}>اقفل</button>
         </div>
       )}

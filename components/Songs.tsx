@@ -1,11 +1,27 @@
-import Link from "next/link";
 import { SONGS, SONGS_META } from "@/lib/content";
+import { getManifest } from "@/lib/audio";
+import { buildIndex, trackByTitle } from "@/lib/tracks";
+import SongsList, { type SongRow } from "@/components/SongsList";
 
-const slug = (t: string) => t.replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
+/* The design side's songs section. Two things are ours and both come from the
+   catalogue, not from the copy: each row links to the album page it actually
+   lives on, and each row plays its own file when the manifest has one. */
+export default async function Songs() {
+  const manifest = await getManifest();
+  const index = buildIndex(manifest.entries);
 
-/* Markup and classes are the design side's songs section; the rows come from
-   our catalogue and the hrefs are our album routes. */
-export default function Songs() {
+  const rows: SongRow[] = SONGS.map((s) => {
+    const hit = trackByTitle(index, s.title);
+    return {
+      n: s.n,
+      title: s.title,
+      album: hit?.albumTitle ?? s.album,
+      year: hit?.year ?? s.year,
+      href: hit ? `/album/${hit.albumSlug}` : "/albums",
+      src: hit?.src,
+    };
+  });
+
   return (
     <section className="sec songs dz" id="songs">
       <div className="wrap">
@@ -18,20 +34,7 @@ export default function Songs() {
           <div className="rule" />
         </div>
         <p className="songs__hint">{SONGS_META.hint}</p>
-        <ol className="songs__list">
-          {SONGS.map((s) => (
-            <li key={s.n}>
-              <Link href={`/album/${slug(s.album)}`}>
-                <span className="n">{s.n}</span>
-                <span className="txt">
-                  <b>{s.title}</b>
-                  <i>{s.album} <s>{s.year}</s></i>
-                </span>
-                <span className="go" aria-hidden="true">←</span>
-              </Link>
-            </li>
-          ))}
-        </ol>
+        <SongsList rows={rows} />
       </div>
     </section>
   );

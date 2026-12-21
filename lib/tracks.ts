@@ -101,3 +101,18 @@ export const indexById = (index: TrackEntry[]): Map<string, TrackEntry> =>
 export function albumTracks(album: CatalogueAlbum, entries: ManifestEntry[]): TrackEntry[] {
   return buildIndex(entries).filter((t) => t.albumNo === album.n);
 }
+
+/** A title with its parenthetical dropped: «اللي غايب (لقيتك فين)» → «اللي غايب». */
+const baseNorm = (s: string): string => norm(s.replace(/\([^)]*\)|\[[^\]]*\]/g, ""));
+
+/**
+ * The catalogue entry for a song named only by its title — the «أشهر أغانيه»
+ * list names songs, not albums. A match that actually has a file wins, so the
+ * row can play; the album slug it carries is the one its album page lives at.
+ */
+export function trackByTitle(index: TrackEntry[], title: string): TrackEntry | undefined {
+  const exact = index.filter((t) => norm(t.title) === norm(title));
+  const loose = exact.length ? exact : index.filter((t) => baseNorm(t.title) === baseNorm(title));
+  const alias = loose.length ? loose : index.filter((t) => aliasOf(title, t.title));
+  return alias.find((t) => t.src) ?? alias[0];
+}

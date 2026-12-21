@@ -14,10 +14,13 @@ type State = {
   playing: boolean;
   elapsed: number;
   duration: number;
+  /** the track has no file at all — never set because a browser refused play() */
   failed: boolean;
+  /** the browser refused play() without a gesture; the file is fine */
+  blocked: boolean;
 };
 
-let state: State = { track: null, playing: false, elapsed: 0, duration: 0, failed: false };
+let state: State = { track: null, playing: false, elapsed: 0, duration: 0, failed: false, blocked: false };
 const listeners = new Set<(s: State) => void>();
 let audio: HTMLAudioElement | null = null;
 
@@ -43,7 +46,7 @@ export function attach(el: HTMLAudioElement | null) {
   audio.addEventListener("error", () => emit({ failed: true, playing: false }));
   // A late error from the previous source must not keep the new track marked
   // broken: once the current source can play, the failure is over.
-  audio.addEventListener("canplay", () => emit({ failed: false }));
+  audio.addEventListener("canplay", () => emit({ failed: false, blocked: false }));
 }
 
 export function play(track: Track) {
@@ -51,10 +54,12 @@ export function play(track: Track) {
     toggle();
     return;
   }
-  emit({ track, playing: true, elapsed: 0, duration: 0, failed: !track.src });
+  emit({ track, playing: true, elapsed: 0, duration: 0, failed: !track.src, blocked: false });
   if (!audio || !track.src) return;
   audio.src = track.src;
-  audio.play().catch(() => emit({ failed: true, playing: false }));
+  // A refused play() is not a missing file: the browser wanted a gesture. Say
+  // so, keep the track, and let the next tap try again.
+  audio.play().catch(() => emit({ blocked: true, playing: false }));
 }
 
 export function toggle() {
@@ -67,7 +72,10 @@ export function toggle() {
     audio.pause();
     emit({ playing: false });
   } else {
-    audio.play().then(() => emit({ playing: true, failed: false })).catch(() => emit({ failed: true }));
+    audio
+      .play()
+      .then(() => emit({ playing: true, blocked: false }))
+      .catch(() => emit({ blocked: true, playing: false }));
   }
 }
 

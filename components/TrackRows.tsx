@@ -6,8 +6,16 @@ import type { AlbumDetail } from "@/lib/albums";
 
 export function TrackRows({ album }: { album: AlbumDetail }) {
   const [current, setCurrent] = useState<string | null>(null);
+  const [playing, setPlaying] = useState(false);
 
-  useEffect(() => subscribe((s) => setCurrent(s.track?.id ?? null)), []);
+  useEffect(
+    () =>
+      subscribe((s) => {
+        setCurrent(s.track?.id ?? null);
+        setPlaying(s.playing);
+      }),
+    []
+  );
 
   const send = (t: AlbumDetail["tracks"][number]) => {
     const track: Track = {
@@ -24,7 +32,7 @@ export function TrackRows({ album }: { album: AlbumDetail }) {
   return (
     <div className="trks">
       {album.tracks.map((t) => {
-        const on = current === `${album.slug}:${t.no}`;
+        const on = current === `${album.slug}:${t.no}` && playing;
         return (
           <div key={t.no} className={`trk${t.hasFile ? "" : " trk--off"}${on ? " trk--on" : ""}`}>
             <span className="trk-no">{arNo(t.no)}</span>

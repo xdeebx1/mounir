@@ -1,5 +1,6 @@
 import Link from "next/link";
 import SiteFooter from "@/components/SiteFooter";
+import Nav from "@/components/Nav";
 import PlayerDock from "@/components/PlayerDock";
 import { getAlbum, allAlbumSlugs, countLine } from "@/lib/albums";
 import { ar } from "@/lib/catalogue";
@@ -23,7 +24,7 @@ export default async function AlbumPage({ params }: { params: Promise<{ slug: st
           <h1 className="alp-h1">الألبوم مش موجود</h1>
           <p className="alp-lede">
             مفيش ألبوم بالعنوان ده.{" "}
-            <Link href="/#albums" className="alp-link">
+            <Link href="/albums" className="alp-link">
               رجوع للألبومات
             </Link>
           </p>
@@ -36,10 +37,11 @@ export default async function AlbumPage({ params }: { params: Promise<{ slug: st
 
   return (
     <>
+      <Nav />
       <main className="alp">
         <div className="wrap">
           <div className="alp-top">
-            <Link href="/#albums" className="alp-back">
+            <Link href="/albums" className="alp-back">
               <span aria-hidden>›</span> كل الألبومات
             </Link>
           </div>

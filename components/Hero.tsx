@@ -1,21 +1,32 @@
-"use client";
 import { HERO } from "@/lib/content";
-import { playOpening } from "@/lib/opening";
+import { getManifest } from "@/lib/audio";
+import { buildIndex } from "@/lib/tracks";
+import { OPENING_TRACK } from "@/lib/config";
+import OpeningPlay from "@/components/OpeningPlay";
 
-/* Markup and class names are the design side's own hero (see app/hero-design.css).
+/* Markup and class names are the design side's own hero (see app/design-all.css).
    Layer order, mask and geometry come from their source; only the image paths,
-   the data and the play action are ours. */
-export default function Hero() {
+   the data and the play action are ours.
+
+   The opening song's file is resolved here, at build time, and handed to the
+   button already absolute. The click then sets the source and plays in the same
+   gesture — no fetch in between, which is what iOS refuses. */
+export default async function Hero() {
+  const manifest = await getManifest();
+  const opening = buildIndex(manifest.entries).find(
+    (t) => t.albumNo === OPENING_TRACK.albumNo && t.no === OPENING_TRACK.no && t.src
+  );
+
   return (
     <section className="hero dz" id="top" data-hero>
       <div className="hero__scene">
-        <img src="/img/nile-hero.png" alt="" />
+        <img src="/img/nile-hero.webp" alt="" />
       </div>
       <div className="hero__glow" />
       <div className="hero__name" aria-hidden="true"><b>{HERO.word}</b></div>
       <div className="hero__reflect" />
       <div className="hero__portrait">
-        <img src="/img/mounir-cut.png" alt="محمد منير وهو يغني" />
+        <img src="/img/mounir-cut.webp" alt="محمد منير وهو يغني" />
       </div>
 
       <div className="hero__foot">
@@ -31,17 +42,20 @@ export default function Hero() {
         </div>
       </div>
 
-      <a
-        className="pill"
-        href="#life"
-        onClick={(e) => {
-          e.preventDefault();
-          void playOpening();
-        }}
-      >
-        <i aria-hidden="true"><s /><s /><s /><s /></i>
-        {HERO.cta}
-      </a>
+      <OpeningPlay
+        label={HERO.cta}
+        track={
+          opening
+            ? {
+                id: `open-${opening.id}`,
+                title: opening.title,
+                album: opening.albumTitle,
+                year: opening.year,
+                src: opening.src,
+              }
+            : null
+        }
+      />
       <span className="credit">{HERO.tag}</span>
     </section>
   );

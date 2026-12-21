@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { attach, getState, play, subscribe, toggle, type Track } from "@/lib/player";
-import { playOpening } from "@/lib/opening";
 
 /**
  * «الأسطوانة» — the record, not a bar.
@@ -21,27 +20,6 @@ export default function Player({ dock = false }: { dock?: boolean }) {
     return subscribe(setS);
   }, [dock]);
 
-  // The opening song «اللي غايب» starts on the first scroll or tap, never on
-  // load — browsers block audio until the page has been interacted with. Its
-  // file comes from the manifest, so nothing here is a hardcoded URL.
-  useEffect(() => {
-    if (dock) return;
-    let armed = true;
-    function off() {
-      armed = false;
-      EVENTS.forEach((e) => window.removeEventListener(e, start));
-    }
-    async function start() {
-      if (!armed) return;
-      off();
-      await playOpening();
-    }
-    const EVENTS = ["scroll", "wheel", "pointerdown", "touchstart", "keydown"] as const;
-    EVENTS.forEach((e) => window.addEventListener(e, start, { passive: true }));
-    return off;
-  }, [dock]);
-
-
   if (!dock) {
     // Hidden host in the layout: owns the <audio> so a song keeps playing
     // while he moves between pages.
@@ -49,12 +27,16 @@ export default function Player({ dock = false }: { dock?: boolean }) {
   }
 
   const t: Track | null = s.track;
-  const off = Boolean(t && s.failed);
-  const idle = !t;
+  // Nothing has been chosen yet: no dock at all, rather than a dead bar that
+  // says «مفيش حاجة شغّالة» on every page.
+  if (!t) return null;
+  const off = Boolean(s.failed);
+  const blocked = Boolean(s.blocked && !s.failed);
+  const idle = false;
   const pct = !off && !idle && s.duration > 0 ? Math.min(1, s.elapsed / s.duration) : 0;
   const R = 52;
   const C = 2 * Math.PI * R;
-  const cls = off ? "vp--off" : idle ? "vp--idle" : "vp--on";
+  const cls = off ? "vp--off" : "vp--on";
 
   return (
     <div className={`vp ${cls}`} aria-live="polite">
@@ -85,25 +67,29 @@ export default function Player({ dock = false }: { dock?: boolean }) {
         </svg>
         <div className="vp-plate">
           <div className="vp-label">
-            {t?.cover ? (
+            {t.cover ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={t.cover} alt={t.album} />
+              <img src={t.cover} alt={t.album} loading="lazy" decoding="async" />
             ) : (
-              <span />
+              <span className="vp-label--none" />
             )}
           </div>
         </div>
       </div>
 
       <div className="vp-meta">
-        <div className="vp-title">{idle ? "مفيش حاجة شغّالة" : t!.title}</div>
+        <div className="vp-title">{t.title}</div>
         <div className="vp-sub">
-          {off ? "مفيش ملف صوتي" : idle ? "اختار أغنية من الألبوم" : `${t!.album} · ${t!.year}`}
+          {off
+            ? "مفيش ملف صوتي"
+            : blocked
+              ? "المتصفح منع التشغيل — دوس تشغيل"
+              : `${t.album} · ${t.year}`}
         </div>
       </div>
 
-      {off || idle ? (
-        <button className="vp-act" disabled aria-label={off ? "مفيش ملف صوتي" : "مفيش حاجة شغّالة"} />
+      {off ? (
+        <button className="vp-act" disabled aria-label="مفيش ملف صوتي" />
       ) : (
         <button className="vp-act" onClick={toggle} aria-label={s.playing ? "وقف" : "شغّل"}>
           {s.playing ? (

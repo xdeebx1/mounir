@@ -1,3 +1,29 @@
+import { FILMS, PLAYS, SERIES, KIND_LABEL, type Work } from "@/lib/stage";
+
+/* The sources screen. Every work on it is the same record the stage section
+   and the work pages read, so a title, a year or a poster can never be
+   credited one way here and another way there. */
+
+const ar = (n: number) => String(n).replace(/[0-9]/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]);
+
+function WorkRows({ items }: { items: Work[] }) {
+  return (
+    <>
+      {items.map((w) => (
+        <li key={w.slug}>
+          <b>{w.title}</b>
+          <i>{w.year ?? KIND_LABEL[w.kind]}</i>
+          {w.source ? (
+            <a href={w.source}>{w.source.replace(/^https?:\/\//, "").replace(/\/$/, "")}</a>
+          ) : (
+            <span className="s">البوستر من ملفات التصميم</span>
+          )}
+        </li>
+      ))}
+    </>
+  );
+}
+
 export default function SourcesSec() {
   return (
 <section className="sec src" id="src">
@@ -7,7 +33,7 @@ export default function SourcesSec() {
         <span className="eyebrow">المصادر والحقوق</span>
         <div className="row"><h2 className="h2">من فين جت كل حاجة</h2></div>
         <div className="rule"></div>
-        <p className="lede">الصفحة دي فيها مصدر كل صورة وكل بوستر وكل غلاف وكل أغنية على الموقع، وحقوق كل واحدة. الصور معروضة هنا كنماذج مراجعة للتصميم، ووقت البناء كل صورة بتتحل حقوقها مع صاحبها، أو بتتعرض كرابط للعمل الأصلي، أو بتتستبدل.</p>
+        <p className="lede">الصفحة دي فيها مصدر كل صورة وكل بوستر وكل غلاف وكل أغنية على الموقع، وحقوق كل واحدة.</p>
       </div>
 
       <div className="src__grid">
@@ -32,44 +58,26 @@ export default function SourcesSec() {
         </div>
 
         <div className="src__card src__card--wide">
-          <h3>بوسترات الأفلام <em>١١ فيلم</em></h3>
-          <p>البوسترات من صفحة الفيلم على elcinema.com، أو من IMDb لما نسخة elcinema تكون أصغر، والحقوق لأصحابها. الرقم اللي جنب كل فيلم هو رقم صفحة العمل.</p>
+          <h3>بوسترات الأفلام <em>{ar(FILMS.length)} فيلم</em></h3>
+          <p>البوسترات من صفحة العمل على elcinema.com، والحقوق لأصحابها. الرقم اللي جنب كل عمل هو رقم صفحة العمل.</p>
           <ul className="src__rows src__rows--two">
-            <li><b>حدوتة مصرية</b><i>١٩٨٢</i><a href="https://elcinema.com/work/1010196/">elcinema.com/work/1010196</a></li>
-            <li><b>اليوم السادس</b><i>١٩٨٦</i><a href="https://elcinema.com/work/1004617/">elcinema.com/work/1004617</a></li>
-            <li><b>يوم مر ويوم حلو</b><i>١٩٨٨</i><a href="https://elcinema.com/work/1000336/">elcinema.com/work/1000336</a></li>
-            <li><b>شباب على كف عفريت</b><i>١٩٩٠</i><a href="https://elcinema.com/work/1005864/">elcinema.com/work/1005864</a></li>
-             <li><b>الطوق والإسورة</b><i>١٩٨٦</i><a href="https://elcinema.com/work/1002169/">elcinema.com/work/1002169</a></li>
-            
-            <li><b>حكايات الغريب</b><i>١٩٩٢</i><a href="https://elcinema.com/work/1096573/">elcinema.com/work/1096573</a></li>
-            <li><b>ليه يا هرم</b><i>١٩٩٣</i><a href="https://elcinema.com/work/1004295/">elcinema.com/work/1004295</a></li>
-            <li><b>البحث عن توت عنخ آمون</b><i>١٩٩٧</i><a href="https://elcinema.com/work/1311057/">elcinema.com/work/1311057</a></li>
-            <li><b>المصير</b><i>١٩٩٧</i><a href="https://elcinema.com/work/1010120/">elcinema.com/work/1010120</a></li>
-            <li><b>دنيا</b><i>٢٠٠٥</i><a href="https://elcinema.com/work/1010014/">elcinema.com/work/1010014</a></li>
-            <li><b>مفيش غير كده</b><i>٢٠٠٦</i><a href="https://elcinema.com/work/1010848/">elcinema.com/work/1010848</a></li>
-            
+            <WorkRows items={FILMS} />
           </ul>
         </div>
 
         <div className="src__card">
-          <h3>المسرح والتلفزيون <em>٥ صور + كارت</em></h3>
+          <h3>المسرح والتلفزيون <em>{ar(PLAYS.length + SERIES.length)} عمل</em></h3>
           <ul className="src__rows">
-            <li><b>الملك هو الملك</b><i>صورة من العرض</i><a href="https://elcinema.com/work/1999268/">work/1999268</a></li>
-            <li><b>الشحاتين</b><i>مسرحية ١٩٨٨</i><a href="https://elcinema.com/work/1010594/">work/1010594</a></li>
-            <li><b>علي عليوة</b><i>مسلسل ١٩٩٢</i><a href="https://elcinema.com/work/1083907/">work/1083907</a></li>
-            <li><b>جمهورية زفتى</b><i>مسلسل ١٩٩٧</i><a href="https://elcinema.com/work/1101726/">work/1101726</a></li>
-            <li><b>المغني</b><i>مسلسل ٢٠١٦</i><a href="https://elcinema.com/work/2041406/">work/2041406</a></li>
-            <li><b>مساء الخير يا مصر</b><i>كارت تايبوغرافي</i><span className="s">مفيش صورة للعرض في أي مصدر متاح — صفحة العمل work/2037510 من غير صورة</span></li>
+            <WorkRows items={[...PLAYS, ...SERIES]} />
           </ul>
         </div>
 
         <div className="src__card">
           <h3>الأغاني <em>٢٤ أغنية</em></h3>
-          <p>قايمة «أشهر أغانيه» جت من الملف اللي وصل من فريق العمل، والترتيب زي ما هو في الملف بالحرف. كل صف فيه اسم الأغنية والألبوم والسنة زي ما هم في الملف، ومفيش صف ناقص.</p>
+          <p>قايمة «أشهر أغانيه» مختارة من الديسكوجرافيا الموثّقة، وكل صف بياخد ألبومه وسنته من الكتالوج نفسه، والملف الصوتي من أرشيف الصوت المنفصل عن الكود.</p>
           <ul className="src__rows">
-            <li><b>قائمة الأغاني وترتيبها</b><i>٢٤ صف</i><span className="s">ملف الأغاني اللي وصل من فريق العمل</span></li>
             <li><b>أسماء الألبومات وسنواتها</b><i>الديسكوجرافيا</i><span className="s">ملف الديسكوجرافيا الموثّق</span></li>
-            
+            <li><b>الملفات الصوتية</b><i>٣٣٠ ملف</i><a href="https://github.com/xdeebx1/mounir-media">github.com/xdeebx1/mounir-media</a></li>
           </ul>
         </div>
 
@@ -87,7 +95,6 @@ export default function SourcesSec() {
           <h3>الاقتباسات والخطوط <em>٣ اقتباسات</em></h3>
           <ul className="src__rows">
             <li><b>«على صوتك بالغنا» · «لو بطلنا نحلم» · «الفرحة»</b><i>كلامه</i><span className="s">كلمات الأغاني زي ما هي منشورة</span></li>
-            
             <li><b>الخطوط</b><i>الموقع كله</i><span className="s">Thmanyah Sans و Thmanyah Serif</span></li>
           </ul>
         </div>
@@ -95,8 +102,8 @@ export default function SourcesSec() {
       </div>
 
       <div className="src__note">
-        <b>الصور كلها مادة مراجعة</b>
-        <p>مفيش صورة على الموقع من غير مصدر مكتوب هنا. وقت البناء كل صورة بتتحل حقوقها مع صاحبها، أو بتتعرض كرابط للعمل الأصلي، أو بتتستبدل بغلاف تصميمي معلّم. ومفيش صورة مولّدة بتتعرض من غير علامة «صورة توضيحية».</p>
+        <b>كل صورة لها مصدر مكتوب هنا</b>
+        <p>مفيش صورة على الموقع من غير مصدر مكتوب في الصفحة دي. والصور المولّدة معلَّمة على الشاشة اللي بتظهر فيها بـ«صورة توضيحية»، ومش بتنسب لمصور ولا لجهة.</p>
       </div>
     </div>
   </section>
