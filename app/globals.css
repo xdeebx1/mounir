@@ -468,8 +468,13 @@ body{padding-bottom:clamp(36px,4vw,60px)}
 .alp-trkhead span{font-size:12.5px;color:var(--ink-3)}
 .alp-link{color:var(--sun-deep);text-decoration:underline}
 
-.trk{display:grid;grid-template-columns:32px minmax(0,1fr) minmax(0,1.2fr) 40px;align-items:center;gap:clamp(10px,1.8vw,24px);padding:clamp(12px,1.5vw,18px) 2px;border-bottom:1px solid var(--line)}
+.trk{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1.2fr) 40px;align-items:center;gap:clamp(10px,1.8vw,24px);padding:clamp(12px,1.5vw,18px) 2px;border-bottom:1px solid var(--line)}
 .trk-no{font-size:12px;color:var(--ink-3)}
+/* a cover per single; the square master is cropped by the box, never stretched.
+   no artwork yet — the box stays empty, it does not borrow a picture. */
+.trk-cover{width:44px;height:44px;border-radius:2px;overflow:hidden;background:rgb(27 21 17 / .06);display:block}
+.trk-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.trk-cover--none{background:rgb(27 21 17 / .055)}
 .trk-main{display:flex;flex-direction:column;gap:4px;min-width:0}
 .trk-main b{font-weight:700;font-size:15.5px;color:var(--ink)}
 .trk-main small{font-size:11.5px;color:var(--ink-3)}
@@ -494,7 +499,7 @@ body{padding-bottom:clamp(36px,4vw,60px)}
   .alp-cover{width:min(74%,300px);order:-1}
   .alp-h1{font-size:clamp(38px,11vw,58px)}
   .alp-trkhead{margin-top:44px}
-  .trk{grid-template-columns:24px minmax(0,1fr) 34px;gap:10px;row-gap:2px}
+  .trk{grid-template-columns:40px minmax(0,1fr) 34px;gap:10px;row-gap:2px}
   .trk-note{grid-column:2 / 4;font-size:11.5px}
 }
 

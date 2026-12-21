@@ -89,7 +89,7 @@ export function parseManifest(data: unknown): AudioManifest {
 /** Read the manifest. Empty until the files land — never a thrown page. */
 export async function getManifest(): Promise<AudioManifest> {
   try {
-    const res = await fetch(AUDIO_MANIFEST_URL, { next: { revalidate: 300 } });
+    const res = await fetch(AUDIO_MANIFEST_URL, { cache: "no-store" });
     if (!res.ok) return EMPTY_MANIFEST;
     return parseManifest(await res.json());
   } catch {

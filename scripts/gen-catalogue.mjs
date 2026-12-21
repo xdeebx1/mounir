@@ -35,6 +35,18 @@ const TITLES = {
   11: "مشوار",
 };
 
+/**
+ * Spellings the catalogue carried wrong, corrected at the source the site
+ * reads so nothing downstream can reintroduce them.
+ */
+const TITLE_FIX = {
+  "كريشدو": "كريشندو",
+  "رمضانا معاك": "رمضاننا معاك",
+  "الزوع العالي": "الذوق العالي",
+};
+
+const fixTitle = (t) => TITLE_FIX[t] ?? t;
+
 const AR = "٠١٢٣٤٥٦٧٨٩";
 const ar = (v) => String(v).replace(/\d/g, (d) => AR[+d]);
 
@@ -55,7 +67,7 @@ export const ALBUMS = raw.albums.map((a) => {
     noCover: !cover && ![1, 2, 10, 19].includes(a.n),
     tracks: (a.tracks ?? []).map((t) => ({
       no: t.track_no,
-      title: t.title_ar.replace(/سمره/g, "سمرا"),
+      title: fixTitle(t.title_ar.replace(/سمره/g, "سمرا")),
       note: t.note ?? "",
       // Availability comes from the catalogue: a track exists unless a source we
       // hold says no recording of it exists. The manifest overrides this with a

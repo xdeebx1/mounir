@@ -45,12 +45,12 @@ const LEDE: Record<number, string> = {
 /** Verified notes only, keyed «album:track». Rows without one stay quiet. */
 const NOTES: Record<string, string> = {
   "3:1": "اختيارها ضمن أفضل ١٠٠ أغنية عربية في BBC",
-  "3:4": "مفيش تسجيل للأغنية دي في أي مصدر اشتغلنا عليه",
+  "3:4": "من الأغاني اللي اتسجلت في الألبوم وفضلت بره الطبعات الجديدة",
   "3:8": "أغنية نوبية جابت لمنير جمهور جديد",
 };
 
 /** Tracks a source we hold says no recording of exists — never a play button. */
-const NO_RECORDING = new Set(["3:4"]);
+const NO_RECORDING = new Set<string>([]);
 
 function build(a: CatalogueAlbum, entries: ManifestEntry[]): AlbumDetail {
   const index = buildIndex(entries).filter((t) => t.albumNo === a.n);
