@@ -1,15 +1,20 @@
 import HeroMotion from "@/components/HeroMotion";
 
 /* The hero's picture, as he approved it: one frame, the desktop composition,
-   delivered at five widths and downscaled from the 1440x900 original. All five
-   are the same 16:10 picture, so the band keeps its own shape everywhere: full
-   width and uncropped on the desktop, the 390x244 band on the phone. The
-   browser picks the width from srcset; nothing here is stretched, cropped or
-   re-composed.
+   delivered at five widths and downscaled from the 1440x900 original. The
+   browser picks the width from srcset; nothing here is stretched.
 
-   The site's own motion rides on it: HeroMotion still sets --p on this box as
-   the page scrolls, and the stylesheet holds the rates. */
+   On the stage the picture covers the screen: exactly, at 1440x900, and on the
+   phone centred on him so the crown and his hands stay in frame and the wall
+   closes the bottom. */
 const WIDTHS = [390, 480, 768, 1024, 1440];
+
+/* The design's layers go here when they arrive: each one sits on the same
+   stage with its own travel, in px across the whole scroll (negative moves up
+   against the scroll, positive moves down with it) and its own z-index above
+   the picture. Empty for now, so the stage is the approved picture alone and
+   every rate is zero at the top of the page. */
+const LAYERS: { key: string; src: string; r: number; z: number }[] = [];
 
 export default function HeroArt() {
   return (
@@ -25,6 +30,11 @@ export default function HeroArt() {
         decoding="async"
         fetchPriority="high"
       />
+      {LAYERS.map((l) => (
+        <div key={l.key} className="hl" style={{ zIndex: l.z, "--r": l.r } as React.CSSProperties}>
+          <img src={l.src} alt="" decoding="async" />
+        </div>
+      ))}
       <HeroMotion />
     </div>
   );

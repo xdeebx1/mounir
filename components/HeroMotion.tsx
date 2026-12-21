@@ -1,13 +1,14 @@
 "use client";
 import { useEffect } from "react";
 
-/* The hero's scroll. The design's own pacing: the picture is pinned for a
-   screen, and the layers move at their own rates as it goes, so it settles into
-   depth instead of sliding off. One number, --p, drives every layer; the CSS
-   holds the rates. Reduced motion gets a still frame. */
+/* The hero's scroll. The Bakar pacing: the stage is pinned for one screen, and
+   the layers move at their own rates as it goes, so the picture settles into
+   depth instead of sliding off. One number, --p, goes from 0 at the top of the
+   page to 1 exactly when the stage releases, and every rate multiplies it; the
+   stylesheet holds the rest. Reduced motion gets a still frame. */
 export default function HeroMotion() {
   useEffect(() => {
-    const art = document.querySelector<HTMLElement>(".hero__art");
+    const art = document.querySelector<HTMLElement>(".hero");
     if (!art) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -15,7 +16,7 @@ export default function HeroMotion() {
     const run = () => {
       raf = 0;
       const h = window.innerHeight || 1;
-      const p = Math.min(1, Math.max(0, window.scrollY / (h * 1.35)));
+      const p = Math.min(1, Math.max(0, window.scrollY / h));
       art.style.setProperty("--p", p.toFixed(4));
     };
     const onScroll = () => {
