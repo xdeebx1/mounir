@@ -1,13 +1,22 @@
 "use client";
 import { useEffect, useState } from "react";
-import { NAV } from "@/lib/content";
+
+/* Markup, class names and the aria-current triangle are the design side's own
+   nav (see app/hero-design.css). Only the hrefs are ours. */
+const LINKS = [
+  { id: "life", label: "الحكاية", side: "start" },
+  { id: "albums", label: "الألبومات", side: "start" },
+  { id: "stage", label: "السينما", side: "end" },
+  { id: "road", label: "المشوار", side: "end" },
+  { id: "words", label: "كلامه", side: "end" },
+];
 
 export default function Nav() {
-  const [active, setActive] = useState<string>("");
+  const [active, setActive] = useState("life");
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const els = NAV.map((n) => document.getElementById(n.id)).filter(Boolean) as HTMLElement[];
+    const els = LINKS.map((n) => document.getElementById(n.id)).filter(Boolean) as HTMLElement[];
     if (!els.length) return;
     const io = new IntersectionObserver(
       (entries) => {
@@ -21,67 +30,39 @@ export default function Nav() {
     return () => io.disconnect();
   }, []);
 
-  const link = (n: (typeof NAV)[number]) => (
-    <a
-      key={n.id}
-      href={`/#${n.id}`}
-      className="link"
-      data-active={active === n.id ? "true" : undefined}
-      style={active === n.id ? { color: "#fff" } : undefined}
-    >
+  const link = (n: (typeof LINKS)[number]) => (
+    <a key={n.id} href={`/#${n.id}`} aria-current={active === n.id ? "true" : undefined}>
       {n.label}
-      {active === n.id && (
-        <span
-          aria-hidden
-          style={{
-            position: "absolute",
-            insetInline: 0,
-            bottom: -8,
-            height: 9,
-            backgroundImage: "var(--pat)",
-            backgroundSize: "36px 18px",
-          }}
-        />
-      )}
     </a>
   );
 
-  const right = NAV.slice(0, 2);
-  const left = NAV.slice(2);
-
   return (
-    <>
-      <header className="nav">
-        <div className="inner">
-          <nav className="links right" aria-label="أقسام">
-            {right.map(link)}
-          </nav>
-          <a href="/" className="brand" aria-label="محمد منير — الرئيسية">
-            منير
-            <small>الكينج</small>
-          </a>
-          <nav className="links left" aria-label="أقسام">
-            {left.map(link)}
-          </nav>
-          <button className="menubtn" onClick={() => setOpen(true)} aria-label="القائمة">
-            القائمة
-          </button>
-        </div>
-      </header>
-
+    <header className="nb dz">
+      <div className="nb__in">
+        <nav className="nb__side" aria-label="الأقسام">
+          {LINKS.filter((l) => l.side === "start").map(link)}
+        </nav>
+        <a className="nb__logo" href="#top" aria-label="محمد منير، الرئيسية">
+          <b>منير</b>
+          <i>الكينج</i>
+        </a>
+        <nav className="nb__side nb__side--end" aria-label="الأقسام">
+          {LINKS.filter((l) => l.side === "end").map(link)}
+        </nav>
+        <button className="nb__menu" aria-label="افتح القايمة" onClick={() => setOpen(true)}>
+          <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true">
+            <path d="M0 1h18M0 6h18M0 11h12" stroke="currentColor" strokeWidth="1.6" />
+          </svg>
+        </button>
+      </div>
       {open && (
         <div className="mobilemenu" role="dialog" aria-modal="true">
-          <button onClick={() => setOpen(false)} aria-label="اقفل">اقفل ×</button>
-          {NAV.map((n) => (
-            <a key={n.id} href={`/#${n.id}`} onClick={() => setOpen(false)}>
-              {n.label}
-            </a>
+          {LINKS.map((l) => (
+            <a key={l.id} href={`/#${l.id}`} onClick={() => setOpen(false)}>{l.label}</a>
           ))}
-          <a href="/sources" onClick={() => setOpen(false)} style={{ fontSize: 20 }}>
-            المصادر
-          </a>
+          <button className="pill" onClick={() => setOpen(false)}>اقفل</button>
         </div>
       )}
-    </>
+    </header>
   );
 }
