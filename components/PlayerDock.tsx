@@ -7,7 +7,7 @@ import { subscribe } from "@/lib/player";
  *  nothing at all, so no empty bar sits over the foot of any page. */
 export default function PlayerDock() {
   const [has, setHas] = useState(false);
-  useEffect(() => subscribe((s) => setHas(Boolean(s.track))), []);
+  useEffect(() => subscribe((s) => setHas(Boolean(s.track) && !s.track?.ambient)), []);
   if (!has) return null;
   return (
     <div className="dockstrip">

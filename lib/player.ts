@@ -7,6 +7,8 @@ export type Track = {
   year: string;
   cover?: string;
   src?: string;
+  /** the site's opening song: it plays under the page and never raises the dock */
+  ambient?: boolean;
 };
 
 type State = {
