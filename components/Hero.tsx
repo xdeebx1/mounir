@@ -6,8 +6,8 @@ import OpeningPlay from "@/components/OpeningPlay";
 import HeroArt from "@/components/HeroArt";
 
 /* Markup and class names are the design side's own hero (see app/design-all.css).
-   Layer order, mask and geometry come from their source; only the image paths,
-   the data and the play action are ours.
+   The picture is the frame he approved, one image; the band's shape, the data
+   and the play action are ours.
 
    The opening song's file is resolved here, at build time, and handed to the
    button already absolute. The click then sets the source and plays in the same
