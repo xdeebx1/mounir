@@ -26,7 +26,7 @@ export default async function Hero() {
       <div className="hero__name" aria-hidden="true"><b>{HERO.word}</b></div>
       <div className="hero__reflect" />
       <div className="hero__portrait">
-        <img src="/img/mounir-cut.webp" alt="محمد منير وهو يغني" />
+        <img src="/img/mounir-cut-lossless.webp" alt="محمد منير وهو يغني" />
       </div>
 
       <div className="hero__foot">
