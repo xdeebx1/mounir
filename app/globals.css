@@ -798,3 +798,63 @@ body:has(.dockstrip){padding-bottom:96px}
 .themes__count{font-size:12.5px;color:var(--ink-3)}
 .themes__note{font-style:normal;color:var(--ink-3);font-size:12px}
 .themes__list{grid-template-columns:1fr !important}
+
+
+/* ---- the hero: the design's own art, layer by layer --------------------- */
+/* The art is a fixed canvas — 1440x846 on desktop, 390x844 on the phone — that
+   covers the hero, so every layer keeps the place the design gave it. The hero
+   is pinned for one screen of scroll and the layers move at their own rates, so
+   the picture settles into depth instead of sliding away. */
+.hero__pin{position:relative;height:200svh}
+.dz .hero{position:sticky;top:0;height:100svh;min-height:0}
+.hero__art{position:absolute;left:50%;top:50%;translate:-50% -50%;width:max(100%,calc(100svh * 1440 / 846));aspect-ratio:1440/846;z-index:0;pointer-events:none;--p:0;scale:1;animation:heroPush 10s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes heroPush{from{scale:1}to{scale:1.03}}
+.hl{position:absolute}
+.hl picture,.hl img{display:block;width:100%;height:100%}
+.hl--sky{z-index:0;transform:scale(calc(1 + .082 * var(--p))) translateY(calc(-3% * var(--p)))}
+.hl--nile{z-index:1;transform:scale(calc(1 + .05 * var(--p)))}
+.hl--boats{z-index:2;transform:translateX(calc(4% * var(--p)))}
+.hl--housesL{z-index:3;transform:translateY(calc(1.2% * var(--p)))}
+.hl--housesR{z-index:3;transform:translateY(calc(1.6% * var(--p)))}
+.hl--portrait{z-index:4;transform:translateY(calc(9% * var(--p))) scale(calc(1 + .04 * var(--p)))}
+.hl--wordmark{z-index:5;transform:translateY(calc(-1.5% * var(--p)))}
+.hl--crown{z-index:6;transform:translateY(calc(9% * var(--p))) scale(calc(1 + .04 * var(--p)))}
+.hl--wall{z-index:7}
+.hl--sky{left:0.0000%;top:0.0000%;width:100.0000%;height:100.0000%}
+.hl--nile{left:0.0000%;top:43.1442%;width:100.0000%;height:51.0638%}
+.hl--boats{left:26.4583%;top:50.2364%;width:41.9444%;height:10.9929%}
+.hl--housesL{left:0.0000%;top:9.4563%;width:29.0972%;height:90.5437%}
+.hl--housesR{left:71.5278%;top:8.9835%;width:28.4722%;height:87.9433%}
+.hl--portrait{left:35.6250%;top:28.3688%;width:28.6111%;height:60.6383%}
+.hl--wordmark{left:19.3750%;top:32.7423%;width:56.9444%;height:38.4161%}
+.hl--crown{left:44.1667%;top:30.1418%;width:14.3056%;height:16.3121%}
+.hl--wall{left:0.0000%;top:71.7494%;width:100.0000%;height:28.2506%}
+
+/* the opening: the wall rises alone, he rises through the gold wordmark on a
+   soft fade, and the site's own text block settles last */
+.hl--wall{animation:heroRise .9s cubic-bezier(.22,1,.36,1) both}
+.hl--portrait,.hl--crown{animation:heroIn 1.2s cubic-bezier(.22,1,.36,1) .15s both}
+.hl--wordmark{animation:heroFade .8s ease-out both}
+@keyframes heroRise{from{translate:0 45%}to{translate:0 0}}
+@keyframes heroIn{from{opacity:0;translate:0 5%}to{opacity:1;translate:0 0}}
+@keyframes heroFade{from{opacity:0}to{opacity:1}}
+.dz .hero__foot{animation:heroSettle .9s cubic-bezier(.22,1,.36,1) .85s both}
+.dz .hero>.pill{animation:heroSettle .9s cubic-bezier(.22,1,.36,1) 1s both}
+.dz .hero>.credit{animation:heroFade .9s ease-out 1.1s both}
+@keyframes heroSettle{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+
+@media (max-width:900px){
+  .hero__art{width:max(100%,calc(100svh * 390 / 844));aspect-ratio:390/844}
+.hl--sky{left:0.0000%;top:0.0000%;width:100.0000%;height:100.0000%}
+  .hl--nile{left:0.0000%;top:28.9100%;width:100.0000%;height:35.6635%}
+  .hl--boats{left:26.6667%;top:35.6635%;width:55.1282%;height:8.5308%}
+  .hl--housesL{left:0.0000%;top:38.9810%;width:87.6923%;height:61.0190%}
+  .hl--housesR{left:11.5385%;top:42.0616%;width:88.4615%;height:57.4645%}
+  .hl--portrait{left:7.4359%;top:29.5024%;width:84.6154%;height:48.6967%}
+  .hl--wordmark{left:14.3590%;top:12.3223%;width:66.1538%;height:12.0853%}
+  .hl--crown{left:32.8205%;top:30.9242%;width:42.3077%;height:13.1517%}
+  .hl--wall{left:0.0000%;top:67.6540%;width:100.0000%;height:32.3460%}
+}
+@media (prefers-reduced-motion: reduce){
+  .hero__art,.hl,.dz .hero__foot,.dz .hero>.pill,.dz .hero>.credit{animation:none!important;opacity:1;translate:0 0;scale:1}
+}

@@ -3,6 +3,7 @@ import { getManifest } from "@/lib/audio";
 import { buildIndex } from "@/lib/tracks";
 import { OPENING_TRACK } from "@/lib/config";
 import OpeningPlay from "@/components/OpeningPlay";
+import HeroArt from "@/components/HeroArt";
 
 /* Markup and class names are the design side's own hero (see app/design-all.css).
    Layer order, mask and geometry come from their source; only the image paths,
@@ -18,16 +19,9 @@ export default async function Hero() {
   );
 
   return (
+    <div className="hero__pin">
     <section className="hero dz" id="top" data-hero>
-      <div className="hero__scene">
-        <img src="/img/nile-hero.webp" alt="" />
-      </div>
-      <div className="hero__glow" />
-      <div className="hero__name" aria-hidden="true"><b>{HERO.word}</b></div>
-      <div className="hero__reflect" />
-      <div className="hero__portrait">
-        <img src="/img/mounir-cut-lossless.webp" alt="محمد منير وهو يغني" />
-      </div>
+      <HeroArt />
 
       <div className="hero__foot">
         <div className="wrap">
@@ -58,5 +52,6 @@ export default async function Hero() {
       />
       <span className="credit">{HERO.tag}</span>
     </section>
+    </div>
   );
 }
