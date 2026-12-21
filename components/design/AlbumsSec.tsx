@@ -4,7 +4,7 @@ import Link from "next/link";
    the slugs below are the catalogue's own, so a cover and its album can never
    point at different places. */
 const SLEEVES = [
-  { slug: "1", title: "علموني عنيكي", year: "١٩٧٧", designed: true },
+  { slug: "1", title: "علموني عنيكي", year: "١٩٧٧", cover: "/img/covers/علموني_عنيكي.webp" },
   { slug: "2", title: "بنتولد", year: "١٩٧٨", designed: true },
   { slug: "4", title: "إتكلمي", year: "١٩٨٣", cover: "/img/covers/اتكلمي.webp" },
   { slug: "5", title: "بريء", year: "١٩٨٦", cover: "/img/covers/برئ.webp" },
