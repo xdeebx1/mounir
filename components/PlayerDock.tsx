@@ -1,8 +1,14 @@
+"use client";
+import { useEffect, useState } from "react";
 import Player from "@/components/Player";
+import { subscribe } from "@/lib/player";
 
-/** The record, in the flow at the foot of the page: it reserves its own space
- *  and never covers a heading, a row or the hero. */
+/** The dock only exists once something is playing. Before that it renders
+ *  nothing at all, so no empty bar sits over the foot of any page. */
 export default function PlayerDock() {
+  const [has, setHas] = useState(false);
+  useEffect(() => subscribe((s) => setHas(Boolean(s.track))), []);
+  if (!has) return null;
   return (
     <div className="dockstrip">
       <div className="inner">
