@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { play, subscribe, type Track } from "@/lib/player";
+import { getState, play, subscribe, type Track } from "@/lib/player";
 
 /**
  * «شغّل الغنا» — the hero's one action.
@@ -24,11 +24,24 @@ export default function OpeningPlay({ label, track }: { label: string; track: Tr
     const start = () => {
       if (!armed) return;
       armed = false;
+      // If he has already picked something, the opening song stays out of the
+      // way: only one thing plays at a time, and his choice wins.
+      if (getState().track) return;
       play(ambient);
     };
     const EVENTS = ["scroll", "wheel", "touchstart", "keydown"] as const;
     EVENTS.forEach((e) => window.addEventListener(e, start, { passive: true, once: true }));
-    return () => EVENTS.forEach((e) => window.removeEventListener(e, start));
+    // Choosing a song disarms the opening song for good.
+    const off = subscribe((s) => {
+      if (s.track && !s.track.ambient) {
+        armed = false;
+        EVENTS.forEach((e) => window.removeEventListener(e, start));
+      }
+    });
+    return () => {
+      EVENTS.forEach((e) => window.removeEventListener(e, start));
+      off();
+    };
   }, [track]);
 
   useEffect(

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { attach, getState, play, subscribe, toggle, type Track } from "@/lib/player";
+import { attach, getState, play, stop, subscribe, toggle, type Track } from "@/lib/player";
 
 /**
  * «الأسطوانة» — the record, not a bar.
@@ -76,6 +76,12 @@ export default function Player({ dock = false }: { dock?: boolean }) {
           </div>
         </div>
       </div>
+
+      <button className="vp-x" onClick={stop} aria-label="اقفل المشغّل" title="اقفل">
+        <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden>
+          <path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+      </button>
 
       <div className="vp-meta">
         <div className="vp-title">{t.title}</div>

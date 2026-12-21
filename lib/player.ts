@@ -81,6 +81,16 @@ export function toggle() {
   }
 }
 
+/** Close the dock: stop the sound and forget the track. */
+export function stop() {
+  if (audio) {
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.load();
+  }
+  emit({ track: null, playing: false, elapsed: 0, duration: 0, failed: false, blocked: false });
+}
+
 export function getState() {
   return state;
 }

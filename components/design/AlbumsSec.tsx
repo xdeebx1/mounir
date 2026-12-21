@@ -62,7 +62,7 @@ export default function AlbumsSec() {
             </Link>
           )
         )}
-        <Link className="more" href="/albums">
+        <Link className="more" href="/albums#all-albums">
           <b>والباقي كمان</b>
           <i>الألبومات كلها</i>
         </Link>

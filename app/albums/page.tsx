@@ -27,7 +27,7 @@ export default async function AlbumsPage() {
           </div>
           <SinglesList rows={rows} />
 
-          <div className="alp-trkhead" style={{ marginTop: 64 }}>
+          <div className="alp-trkhead" id="all-albums" style={{ marginTop: 64, scrollMarginTop: "calc(var(--nav) + 24px)" }}>
             <h2>كل الألبومات</h2>
             <span>{ar(ALBUMS.length)} ألبوم</span>
           </div>
