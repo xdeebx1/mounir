@@ -97,7 +97,10 @@
 .dz .sec--tight,.dz.sec--tight{padding-block:clamp(80px,10vw,140px)}
 .dz .band,.dz.band{height:18px;background-image:var(--pat);background-size:36px 18px;background-repeat:repeat-x}
 .dz .sec__head,.dz.sec__head{display:grid;gap:var(--s3);margin-bottom:clamp(40px,6vw,88px)}
-.dz .sec__head .row{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s3);justify-content:space-between}
+.dz .sec__head .row{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px var(--s3);justify-content:space-between}
+.dz .sec__head .row .h2{flex:1 1 auto;min-width:0;max-width:calc(100% - 140px)}
+.dz .sec__head .row .count{flex:0 0 auto}
+@media (max-width:720px){ .dz .sec__head .row .h2{max-width:100%;font-size:clamp(30px,8vw,44px)} }
 .dz .sec__head h2{color:var(--ink)}
 .dz .sec__head .count{font-size:15px;color:var(--ink-3);font-weight:500}
 .dz .rule,.dz.rule{height:1px;background:var(--line);width:100%}
@@ -178,10 +181,11 @@
 .dz .stage__list li{display:flex;align-items:baseline;gap:12px;padding-block:12px;border-bottom:1px solid rgb(232 211 173 / .12);font-size:16.5px;color:#fff}
 .dz .stage__list li span{font-size:13px;color:rgb(232 211 173 / .66);letter-spacing:.1em;margin-inline-start:auto}
 .dz .stage__list li.note{color:rgb(232 211 173 / .6);font-size:14px;border:0;padding-top:6px}
+.dz .songs .sec__head .h2{font-size:clamp(34px,4.6vw,64px);line-height:1.22;max-width:min(100%,900px)}
 .dz .songs__hint,.dz.songs__hint{font-size:15px;color:var(--ink-3);margin:-8px 0 clamp(24px,3vw,36px)}
 .dz .songs__list,.dz.songs__list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(28px,4vw,64px)}
 .dz .songs__list li{border-bottom:1px solid var(--line)}
-.dz .songs__list a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(12px,1.6vw,20px);padding-block:clamp(12px,1.35vw,17px);transition:background .35s var(--ease);border-radius:10px}
+.dz .songs__list a{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:clamp(12px,1.6vw,20px);padding-block:clamp(12px,1.35vw,17px);transition:background .35s var(--ease);border-radius:10px}
 .dz .songs__list a:hover{background:rgb(27 21 17 / .035)}
 .dz .songs__list .n{font-size:12.5px;color:var(--sun-deep);letter-spacing:.06em;min-width:2.1em;font-variant-numeric:tabular-nums}
 .dz .songs__list .txt{display:grid;gap:3px;min-width:0}
@@ -198,6 +202,7 @@
 .dz .films li,.dz .works li{display:grid;gap:10px;align-content:start}
 .dz .films figure,.dz .works figure{position:relative;border-radius:14px;overflow:hidden;background:#0b2f43;box-shadow:0 18px 32px -24px rgb(0 0 0 / .9)}
 .dz .films figure{aspect-ratio:2/3}
+.dz .works figure{aspect-ratio:2/3}
 .dz .works figure{aspect-ratio:4/3}
 .dz .films img,.dz .works img{width:100%;height:100%;object-fit:cover;display:block}
 .dz .films .cap b,.dz .works .cap b{display:block;font-size:13.5px;color:#fff;font-weight:600;line-height:1.45}

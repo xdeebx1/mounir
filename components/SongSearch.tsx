@@ -71,7 +71,6 @@ export default function SongSearch({ rows }: { rows: SongRow[] }) {
             <b>{title}</b>
             <i>{album} <s>{year}</s></i>
           </span>
-          <span className="go" aria-hidden="true">←</span>
         </Link>
         <button
           type="button"

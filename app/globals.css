@@ -765,3 +765,8 @@ body:has(.dockstrip){padding-bottom:96px}
 .dz .works li.noshot figure{background:linear-gradient(160deg,#123f59,#08222f 78%);border:1px solid rgb(232 211 173 / .22)}
 .dz .works li.noshot figure .t{font-size:clamp(18px,1.5vw,24px)}
 .dz .works li.noshot figure .y{font-size:11.5px;color:var(--sun);letter-spacing:.12em}
+
+/* /life opens on the story itself: the head here holds a single eyebrow, so it
+   takes the eyebrow's own gap rather than the full block gap. */
+.dz .life .sec__head{margin-bottom:clamp(14px,1.8vw,24px);gap:0}
+.dz .life .sec__head+.life__type{margin-top:clamp(10px,1.4vw,18px)}
