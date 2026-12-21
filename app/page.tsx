@@ -9,6 +9,7 @@ import WordsSec from "@/components/design/WordsSec";
 import SourcesSec from "@/components/design/SourcesSec";
 import SiteFooter from "@/components/SiteFooter";
 import PlayerDock from "@/components/PlayerDock";
+import Motion from "@/components/Motion";
 import { SECTIONS, SITE, SITE_URL } from "@/lib/seo";
 
 
@@ -65,6 +66,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <Motion />
       <Nav />
       <main className="dz">
         <Hero />
