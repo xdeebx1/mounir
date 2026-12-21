@@ -811,12 +811,12 @@ body:has(.dockstrip){padding-bottom:96px}
    so the stage has to outrank it */
 .hero#top{position:sticky;top:0;height:100svh;min-height:0;--p:0}
 .hero__art{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden}
-.hero__photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;scale:calc(1 + .03 * var(--p));animation:heroRise 1.15s cubic-bezier(.22,1,.36,1) both}
+.hero__stage{position:absolute;left:50%;top:50%;translate:-50% -50%;width:max(100%,calc(100svh * 1440 / 900));aspect-ratio:1440/900;overflow:hidden;animation:heroRise 1.15s cubic-bezier(.22,1,.36,1) both}
 
 /* a layer sits on the same stage; --r is its own travel in px across the whole
    scroll, and it is zero at the top of the page */
-.hl{position:absolute;inset:0;will-change:transform;transform:translate3d(0,calc(var(--r,0) * var(--p) * -1px),0)}
-.hl img{display:block;width:100%;height:100%;object-fit:cover}
+.hero__stage .hl{position:absolute;will-change:transform;transform:translate3d(0,calc(var(--r,0) * var(--p) * -1px),0) scaleX(var(--flip,1))}
+.hero__stage .hl img{display:block;width:100%;height:100%;object-fit:fill}
 
 /* the text block, the dates, the credit and the button fade out early, before
    the layers separate much */
