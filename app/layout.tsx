@@ -1,24 +1,53 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./design-all.css";
 import Player from "@/components/Player";
+import { SITE, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "محمد منير — الكينج",
-  description:
-    "موقع تذكاري لمحمد منير: صوت النوبة اللي غنّى مصر كلها. الأغاني، الألبومات، السينما، والمشوار.",
-  metadataBase: new URL("https://mounir.example"),
-  openGraph: {
-    title: "محمد منير — الكينج",
-    description: "صوت النوبة اللي غنّى مصر كلها — ١٩٥٤ / ٢٠٢٦",
-    type: "website",
-    locale: "ar_EG",
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE.title, template: "%s — محمد منير" },
+  description: SITE.description,
+  applicationName: SITE.nameAr,
+  alternates: { canonical: "/" },
+  keywords: ["محمد منير", "منير", "الكينج", "أغاني محمد منير", "Mohamed Mounir", "Nubian music", "أسوان"],
+  authors: [{ name: "أرشيف محمد منير" }],
+  creator: "أرشيف محمد منير",
+  robots: { index: true, follow: true },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon-16.png", sizes: "16x16", type: "image/png" },
+      { url: "/icon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/icon-96.png", sizes: "96x96", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" }
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }]
   },
+  manifest: "/manifest.webmanifest",
+  openGraph: {
+    type: "profile",
+    locale: "ar_EG",
+    url: SITE_URL,
+    siteName: SITE.nameAr,
+    title: SITE.title,
+    description: SITE.description,
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: SITE.shareAlt }]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE.title,
+    description: SITE.description,
+    images: ["/og.jpg"]
+  }
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#061c27",
+  themeColor: "#061c27"
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

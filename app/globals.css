@@ -1,4 +1,3 @@
-@import "./design-all.css";
 @font-face{font-family:Thmanyah;src:url("/fonts/thmanyah-Regular.woff2") format("woff2");font-weight:400;font-display:block}
 @font-face{font-family:Thmanyah;src:url("/fonts/thmanyah-Medium.woff2") format("woff2");font-weight:500;font-display:block}
 @font-face{font-family:Thmanyah;src:url("/fonts/thmanyah-Bold.woff2") format("woff2");font-weight:700;font-display:block}
@@ -55,9 +54,9 @@ img{max-width:100%;display:block}
 .wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
 .section{padding-block:var(--sec)}
 
-h1,h2,h3,.serif{font-family:"Thmanyah Serif Display",serif;font-weight:900}
-h2{font-size:clamp(34px,5.6vw,84px);line-height:1.16;letter-spacing:-.015em;margin:0}
-h3{font-size:clamp(22px,2.4vw,34px);line-height:1.25;letter-spacing:-.01em;margin:0}
+h1:not(.dz *),h2:not(.dz *),h3:not(.dz *),.serif{font-family:"Thmanyah Serif Display",serif;font-weight:900}
+h2:not(.dz *){font-size:clamp(34px,5.6vw,84px);line-height:1.16;letter-spacing:-.015em;margin:0}
+h3:not(.dz *){font-size:clamp(22px,2.4vw,34px);line-height:1.25;letter-spacing:-.01em;margin:0}
 
 /* eyebrow with three nubian triangles */
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--ink-3)}
@@ -277,7 +276,7 @@ h3{font-size:clamp(22px,2.4vw,34px);line-height:1.25;letter-spacing:-.01em;margi
 .stub .tagline{font-size:12px;color:rgb(232 211 173 / .5)}
 
 /* ---------- refinements pass ---------- */
-h2{font-size:clamp(32px,6.9vw,104px)}
+h2:not(.dz *){font-size:clamp(32px,6.9vw,104px)}
 .life-para{font-size:clamp(22px,2.9vw,44px);line-height:1.6;max-width:30ch}
 .patternband{height:16px;background-size:36px 18px}
 
@@ -635,3 +634,23 @@ body{padding-bottom:clamp(36px,4vw,60px)}
   .hero-tag{font-size:11px}
   .pill{padding:12px 22px;font-size:14px}
 }
+
+/* ---- الحكاية: the two villa frames and the closing words ---- */
+.life__end{margin-top:clamp(44px,6vw,92px)}
+.life__figs{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.9fr);gap:clamp(12px,1.6vw,22px);margin:0;align-items:end}
+.life__figs img{width:100%;height:clamp(200px,25vw,360px);object-fit:cover;border-radius:18px;display:block}
+.life__figs figcaption{grid-column:1/-1;font-size:11.5px;color:rgb(27 21 17 / .45);letter-spacing:.02em;margin-top:2px}
+.life__end-txt{max-width:660px;margin-top:clamp(22px,3vw,34px)}
+.life__end-txt h3{font-family:"Thmanyah Serif";font-weight:900;font-size:clamp(22px,2.2vw,32px);color:#d77702;margin:0 0 14px}
+.life__end-txt p{margin:0 0 8px;font-size:clamp(15px,1.3vw,19px);line-height:1.95;color:rgb(27 21 17 / .82)}
+@media (max-width:900px){
+  .life__figs{grid-template-columns:1fr;gap:12px}
+  .life__end-txt{max-width:none}
+}
+
+/* watermark keeps its text width */
+.dz .ghost{width:max-content}
+
+.life__emblem{display:grid;place-items:center;gap:18px;margin:clamp(48px,6vw,96px) 0}
+.life__emblem img{width:clamp(230px,26vw,350px);height:auto;display:block;border-radius:14px}
+.life__emblem figcaption{font-size:clamp(14px,1.15vw,17px);color:rgb(27 21 17 / .8);letter-spacing:.01em}

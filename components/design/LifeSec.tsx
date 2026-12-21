@@ -36,6 +36,31 @@ export default function LifeSec() {
           </dl>
         </div>
       </div>
+
+
+      <figure className="life__emblem">
+        <img
+          src="/img/always-remembered.jpg"
+          alt="بوستر: يد منير وهي بتعمل الحركة، وفوقها ALWAYS REMEMBERED و1954 — ∞"
+        />
+        <figcaption>دي الحركة اللي اشتهر بيها منير</figcaption>
+      </figure>
+      <div className="life__end">
+        <figure className="life__figs">
+          <img src="/img/villa-farewell.png" alt="منير على تراس بيته في أسوان، رافع إيده ناحية النيل وقت الغروب" />
+          <img src="/img/villa-quiet.png" alt="منير قريب، والبيت فوقه على ضفة النيل" />
+          <figcaption>صور توضيحية — مش صور فوتوغرافية</figcaption>
+        </figure>
+        <div className="life__end-txt">
+          <h3>آخر يوم</h3>
+          <p>مات يوم ٢١ ديسمبر ٢٠٢٦.</p>
+          <p>من أسوان طلع صوته، وجنب النيل عاش عمره.</p>
+          <p>الضفة اللي اتولّد فيها لسه واقفة، والنهر لسه بيعدّي.</p>
+          <p>يومها مصر كلها سكتت.</p>
+          <p>اللي عرفه واللي ما شافهوش زعلوا عليه زي بعض.</p>
+          <p>وهو مشي زي ما عاش، هادي، وساب صوته.</p>
+        </div>
+      </div>
     </div>
   </section>
   );
