@@ -30,10 +30,12 @@ function WorkList({ items, kind }: { items: Work[]; kind: "بوستر" | "صور
               )}
 
             </figure>
-            <div className="cap">
-              <b>{w.title}</b>
-              {w.year ? <i>{w.year}</i> : null}
-            </div>
+            {w.noShot ? null : (
+              <div className="cap">
+                <b>{w.title}</b>
+                {w.year ? <i>{w.year}</i> : null}
+              </div>
+            )}
           </Link>
         </li>
       ))}

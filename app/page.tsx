@@ -1,6 +1,7 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Songs from "@/components/Songs";
+import HomeStory from "@/components/HomeStory";
 import SiteFooter from "@/components/SiteFooter";
 import PlayerDock from "@/components/PlayerDock";
 import Motion from "@/components/Motion";
@@ -68,6 +69,7 @@ export default function Home() {
       <Nav />
       <main className="dz">
         <Hero />
+        <HomeStory />
         <Songs />
       </main>
       <PlayerDock />

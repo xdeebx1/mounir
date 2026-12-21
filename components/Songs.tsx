@@ -35,7 +35,11 @@ export default async function Songs() {
     const i = FAMOUS.findIndex((f) => title.includes(f));
     return i === -1 ? FAMOUS.length + 1 : i;
   };
-  const ordered = [...rows].sort((a, b) => rank(a.title) - rank(b.title));
+  // numbered by where the row actually sits, not by its old place in the
+  // curated list: deleting a row must not leave a gap in the numbering
+  const ordered = [...rows]
+    .sort((a, b) => rank(a.title) - rank(b.title))
+    .map((r, i) => ({ ...r, n: String(i + 1).replace(/[0-9]/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]) }));
 
   return (
     <section className="sec songs dz" id="songs">
