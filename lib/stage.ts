@@ -30,7 +30,7 @@ export const KIND_LABEL: Record<StageKind, string> = {
 
 export const FILMS: Work[] = [
   { slug: "film-1", title: "حدوتة مصرية", kind: "film", year: "١٩٨٢", img: "/img/stage/حدوتة-مصرية.webp", source: "https://elcinema.com/work/1010196/", note: "أول فيلم ليه مع يوسف شاهين، ١٩٨٢." },
-  { slug: "film-2", title: "اليوم السادس", kind: "film", year: "١٩٨٦", img: "/img/stage/اليوم-السادس.webp", source: "https://elcinema.com/work/1004617/", note: "الفيلم الثاني مع يوسف شاهين، ١٩٨٦." },
+  { slug: "film-2", title: "اليوم السادس", kind: "film", year: "١٩٨٦", img: "/img/stage/اليوم-السادس.webp", alt: "بوستر الفيلم بالفرنسية — Le Sixième Jour", source: "https://elcinema.com/work/1004617/", note: "الفيلم الثاني مع يوسف شاهين، ١٩٨٦." },
   { slug: "film-3", title: "الطوق والإسورة", kind: "film", year: "١٩٨٦", img: "/img/stage/الطوق-والإسورة.webp", source: "https://elcinema.com/work/1002169/" },
   { slug: "film-4", title: "يوم مر ويوم حلو", kind: "film", year: "١٩٨٨", img: "/img/stage/يوم-مر-ويوم-حلو.webp", source: "https://elcinema.com/work/1000336/" },
   { slug: "film-5", title: "شباب على كف عفريت", kind: "film", year: "١٩٩٠", img: "/img/stage/شباب-على-كف-عفريت.webp", source: "https://elcinema.com/work/1005864/" },
@@ -45,7 +45,7 @@ export const FILMS: Work[] = [
 export const PLAYS: Work[] = [
   { slug: "play-1", title: "الملك هو الملك", kind: "play", year: "صورة من العرض", img: "/img/stage/الملك-هو-الملك.webp", alt: "صورة من عرض الملك هو الملك", source: "https://elcinema.com/work/1999268/", note: "ومن العرض ده جاله لقب «الكينج»." },
   { slug: "play-2", title: "الشحاتين", kind: "play", year: "١٩٨٨", img: "/img/stage/الشحاتين.webp", alt: "بوستر مسرحية الشحاتين", source: "https://elcinema.com/work/1010594/" },
-  { slug: "play-3", title: "مساء الخير يا مصر", kind: "play", year: "١٩٩٥", noShot: "مفيش صورة متاحة للعرض", source: "https://elcinema.com/work/2037510/" },
+  { slug: "play-3", title: "مساء الخير يا مصر", kind: "play", year: "١٩٩٥", noShot: "كارت تصميمي", source: "https://elcinema.com/work/2037510/" },
 ];
 
 export const SERIES: Work[] = [

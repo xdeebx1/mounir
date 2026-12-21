@@ -84,7 +84,8 @@
 .dz .hero__dates,.dz.hero__dates{text-align:right;color:var(--sand);display:grid;gap:6px;justify-items:start}
 .dz .hero__dates b{font-family:var(--serif);font-weight:700;font-size:clamp(16px,1.5vw,20px);letter-spacing:.02em}
 .dz .hero__dates span{font-size:12.5px;letter-spacing:.14em;color:rgb(232 211 173 / .72)}
-.dz .pill,.dz.pill{position:absolute;z-index:8;bottom:clamp(24px,4vh,40px);left:var(--gutter);display:inline-flex;align-items:center;gap:12px;height:52px;padding-inline:18px 20px;border-radius:999px;background:var(--sun);color:#1b1511;font-size:14px;font-weight:700;box-shadow:0 14px 30px -12px rgb(0 0 0 / .6)}
+.dz .hero>.pill,.dz.hero>.pill{position:absolute;z-index:8;bottom:clamp(24px,4vh,40px);left:var(--gutter)}
+.dz .pill,.dz.pill{display:inline-flex;align-items:center;gap:12px;height:52px;padding-inline:18px 20px;border-radius:999px;background:var(--sun);color:#1b1511;font-size:14px;font-weight:700;font-family:inherit;border:0;cursor:pointer;text-decoration:none;box-shadow:0 14px 30px -12px rgb(0 0 0 / .6)}
 .dz .pill i{display:inline-flex;align-items:flex-end;gap:2px;height:16px}
 .dz .pill i s{display:block;width:3px;background:#1b1511;border-radius:2px;text-decoration:none}
 .dz .pill i s:nth-child(1){height:7px}
@@ -408,7 +409,8 @@
   .dz .tl__n,.dz.tl__n{display:none}
   .dz .q:before{font-size:56px;top:-32px}
   .dz .credit,.dz.credit{display:block;right:auto;left:var(--gutter);bottom:76px;font-size:10px;max-width:52%}
-  .dz .pill,.dz.pill{left:auto;right:var(--gutter);bottom:18px;height:46px;font-size:13px;padding-inline:14px 16px}
+  .dz .hero>.pill,.dz.hero>.pill{left:auto;right:var(--gutter);bottom:18px;height:46px;font-size:13px;padding-inline:14px 16px}
+  .dz .pill,.dz.pill{height:46px;font-size:13px;padding-inline:14px 16px}
   .dz .hero__foot,.dz.hero__foot{padding-bottom:84px}
 }
 @media (min-width:901px) and (max-width:1180px){
@@ -525,4 +527,19 @@
   .dz .pb__cover,.dz.pb__cover{width:40px;height:40px}
   .dz .pb__txt b{font-size:17px}
   .dz .pb__go,.dz.pb__go{width:44px;height:44px}
+}
+
+/* The hero is one screen. On a short laptop window the portrait and the foot
+   used to add up to more than the window, which pushed the CTA below the fold
+   and left the page scrolled onto a cut hero. Every part now shrinks with the
+   window height. */
+@media (max-height:740px){
+  .dz .hero__portrait{padding-top:clamp(36px,7vh,90px)}
+  .dz .hero__portrait img{height:clamp(220px,max(38vh,20vw),420px)}
+  .dz .hero__foot{padding-bottom:clamp(70px,9vh,96px)}
+  .dz .hero__name b{font-size:clamp(90px,21vw,300px)}
+}
+@media (max-height:560px){
+  .dz .hero__portrait img{height:clamp(180px,34vh,320px)}
+  .dz .hero__foot{padding-bottom:64px}
 }

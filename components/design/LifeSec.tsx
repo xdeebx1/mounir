@@ -27,13 +27,6 @@ export default function LifeSec() {
       </div>
 
 
-      <figure className="life__emblem">
-        <img
-          src="/img/always-remembered.webp"
-          alt="بوستر: يد منير وهي بتعمل الحركة، وفوقها ALWAYS REMEMBERED و1954 — ∞"
-        />
-        <figcaption>دي الحركة اللي اشتهر بيها منير</figcaption>
-      </figure>
       <div className="life__end">
         <figure className="life__figs">
           <img src="/img/villa-farewell.webp" alt="منير على تراس بيته في أسوان، رافع إيده ناحية النيل وقت الغروب"  loading="lazy" decoding="async" />

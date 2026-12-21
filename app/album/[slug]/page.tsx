@@ -97,7 +97,11 @@ export default async function AlbumPage({ params }: { params: Promise<{ slug: st
                 </div>
                 <div>
                   <span>عدد الأغاني</span>
-                  <b>{ar(album.songCount)}</b>
+                  <b>
+                    {album.continuous
+                      ? `${ar(album.songCount)} أغانٍ في تسجيل واحد متصل`
+                      : ar(album.songCount)}
+                  </b>
                 </div>
                 <div>
                   <span>متاح للسماع</span>

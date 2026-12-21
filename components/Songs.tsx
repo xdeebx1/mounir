@@ -1,4 +1,5 @@
 import { SONGS, SONGS_META } from "@/lib/content";
+import { ar } from "@/lib/catalogue";
 import { getManifest } from "@/lib/audio";
 import { buildIndex, trackByTitle } from "@/lib/tracks";
 import SongSearch, { type SongRow } from "@/components/SongSearch";
@@ -12,16 +13,22 @@ export default async function Songs() {
   const manifest = await getManifest();
   const index = buildIndex(manifest.entries);
 
-  const rows: SongRow[] = SONGS.map((s) => {
+  // A row is only a row if it can play: every one of these takes its album, its
+  // year and its file from the catalogue, and a title the archive has no file
+  // for never reaches the page.
+  const rows: SongRow[] = SONGS.flatMap((s) => {
     const hit = trackByTitle(index, s.title);
-    return {
-      n: s.n,
-      title: s.title,
-      album: hit?.albumTitle ?? s.album,
-      year: hit?.year ?? s.year,
-      href: hit ? `/album/${hit.albumSlug}` : "/albums",
-      src: hit?.src,
-    };
+    if (!hit?.src) return [];
+    return [
+      {
+        n: s.n,
+        title: hit.title || s.title,
+        album: hit.albumTitle,
+        year: hit.year,
+        href: `/album/${hit.albumSlug}`,
+        src: hit.src,
+      },
+    ];
   });
 
   const rank = (title: string) => {
@@ -37,7 +44,7 @@ export default async function Songs() {
           <span className="eyebrow">{SONGS_META.eyebrow}</span>
           <div className="row">
             <h2 className="h2">{SONGS_META.title}</h2>
-            <span className="count">{SONGS_META.count}</span>
+            <span className="count">{ar(rows.length)} أغنية</span>
           </div>
           <div className="rule" />
         </div>

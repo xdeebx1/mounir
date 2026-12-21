@@ -20,12 +20,15 @@ function WorkList({ items, kind }: { items: Work[]; kind: "بوستر" | "صور
           <Link href={`/stage/${w.slug}`} aria-label={`${w.title} — صفحة العمل`}>
             <figure>
               {w.noShot ? (
-                <span className="t">{w.title}</span>
+                <>
+                  <span className="t">{w.title}</span>
+                  {w.year ? <span className="y">{w.year}</span> : null}
+                </>
               ) : (
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img src={w.img} alt={w.alt ?? `${kind} ${w.title}`} loading="lazy" decoding="async" />
               )}
-              {w.noShot ? <span className="n">{w.noShot}</span> : null}
+
             </figure>
             <div className="cap">
               <b>{w.title}</b>

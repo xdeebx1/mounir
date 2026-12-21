@@ -42,8 +42,8 @@ export const SONGS: Song[] = [
   { n: "١٥", title: "شتا", album: "ممكن", year: "١٩٩٥" },
   { n: "١٦", title: "علموني عنيكي", album: "علموني عنيكي", year: "١٩٧٧" },
   { n: "١٧", title: "أنا بعشق البحر", album: "في عشق البنات", year: "٢٠٠٠" },
-  { n: "١٨", title: "يا العمارة", album: "شوكولاتة", year: "١٩٨٩" },
-  { n: "١٩", title: "قلبي مساكن شعبية", album: "أنا قلبي مساكن شعبية", year: "٢٠٠١" },
+  { n: "١٨", title: "العمارة", album: "شوكولاتة", year: "١٩٨٩" },
+  { n: "١٩", title: "أنا قلبي مساكن شعبية", album: "أنا قلبي مساكن شعبية", year: "٢٠٠١" },
   { n: "٢٠", title: "شمندورة", album: "أحمر شفايف", year: "٢٠٠٣" },
   { n: "٢١", title: "المريلة الكحلي", album: "يا إسكندرية", year: "١٩٩٠" },
   { n: "٢٢", title: "كان فاضل", album: "طعم البيوت", year: "٢٠٠٨" },
@@ -54,8 +54,8 @@ export const SONGS: Song[] = [
 export const SONGS_META = {
   eyebrow: "أشهر أغانيه",
   title: "الأغاني اللي الناس جت عشانها",
-  count: "٢٤ أغنية",
-  hint: "كل أغنية معاها ألبومها وسنتها، والضغط عليها بيفتح الألبوم.",
+  count: "",
+  hint: "كل أغنية معاها ألبومها وسنتها، والضغط عليها بيفتح الألبوم، وجنبها زرار التشغيل.",
 };
 
 export const LIFE = {
@@ -99,19 +99,7 @@ export const ALBUMS = {
     ],
     para: "الألبوم ده هو النقطة اللي بعدها بقى منير صوت مختلف: نوبة، وجاز، وأغنية مصرية في حاجة واحدة.",
   },
-  grid: [
-    { title: "علموني عنيكي", year: "١٩٧٧", kind: "designed", slug: "alamouni-eneiky" },
-    { title: "بنتولد", year: "١٩٨٠", kind: "designed", slug: "bentweled" },
-    { title: "إتكلمي", year: "١٩٨٤", kind: "real", slug: "etkallemi", img: "/img/covers/اتكلمي.webp" },
-    { title: "برئ", year: "١٩٨٢", kind: "real", slug: "baree", img: "/img/covers/برئ.webp" },
-    { title: "وسط الدايرة", year: "١٩٨٧", kind: "real", slug: "wist-el-dayra", img: "/img/covers/وسط_الدايرة.webp" },
-    { title: "شوكولاتة", year: "١٩٨٩", kind: "real", slug: "chocolate", img: "/img/covers/شوكولاتة.webp" },
-    { title: "أسامينا", year: "١٩٩١", kind: "designed", slug: "asameena" },
-    { title: "الطول واللون والحرية", year: "١٩٩٢", kind: "real", slug: "el-tool-wel-loon", img: "/img/covers/الطول.webp" },
-    { title: "إفتح قلبك", year: "١٩٩٤", kind: "real", slug: "eftah-albak", img: "/img/covers/افتح_قلبك.webp" },
-    { title: "الفرحة", year: "١٩٩٩", kind: "designed", slug: "el-farha" },
-    { title: "في عشق البنات", year: "٢٠٠٣", kind: "real", slug: "fi-eshq-el-banat", img: "/img/covers/عشق_البنات.webp" },
-  ] as AlbumCard[],
+
 };
 
 export type Film = { title: string; year: string; workId: string; img?: string };

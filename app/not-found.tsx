@@ -11,8 +11,8 @@ export default function NotFound() {
       <Nav />
       <main className="dz pg nf">
         <div className="wrap">
-          <span className="eyebrow">٤٠٤</span>
-          <h1 className="h2">الصفحة مش موجودة</h1>
+          <span className="eyebrow">خطأ ٤٠٤</span>
+          <h1>الصفحة مش موجودة</h1>
           <p className="nf__lede">
             العنوان ده مش على الموقع. من هنا تقدر ترجع لأي قسم.
           </p>

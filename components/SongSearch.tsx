@@ -9,7 +9,8 @@ export type SongRow = {
   album: string;
   year: string;
   href: string;
-  src?: string;
+  /** every row the section shows has a file; a row without one is not rendered */
+  src: string;
 };
 
 type Hit = { i: string; t: string; a: string; y: string; s: string; u: string };
@@ -54,44 +55,41 @@ export default function SongSearch({ rows }: { rows: SongRow[] }) {
     const needle = norm(q.trim());
     if (!needle || !index) return null;
     return index
-      .filter((h) => norm(h.t).includes(needle) || norm(h.a).includes(needle))
+      .filter((h) => h.u && (norm(h.t).includes(needle) || norm(h.a).includes(needle)))
       .slice(0, 60);
   }, [q, index]);
 
-  const row = (key: string, title: string, album: string, year: string, href: string, src?: string) => {
+  const row = (n: string, key: string, title: string, album: string, year: string, href: string, src: string) => {
     const id = `song-${key}`;
     const on = current === id && playing;
     const track: Track = { id, title, album, year, src };
     return (
       <li key={key}>
         <Link href={href}>
+          <span className="n">{n}</span>
           <span className="txt">
             <b>{title}</b>
             <i>{album} <s>{year}</s></i>
           </span>
           <span className="go" aria-hidden="true">←</span>
         </Link>
-        {src ? (
-          <button
-            type="button"
-            className={`songs__play${on ? " songs__play--on" : ""}`}
-            onClick={() => play(track)}
-            aria-label={`${on ? "وقف" : "شغّل"} ${title}`}
-          >
-            {on ? (
-              <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden>
-                <rect x="2" y="1.5" width="2.6" height="9" rx="1" fill="currentColor" />
-                <rect x="7.4" y="1.5" width="2.6" height="9" rx="1" fill="currentColor" />
-              </svg>
-            ) : (
-              <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden>
-                <path d="M3.2 1.6 L10.2 6 L3.2 10.4Z" fill="currentColor" />
-              </svg>
-            )}
-          </button>
-        ) : (
-          <span className="songs__none">مفيش ملف</span>
-        )}
+        <button
+          type="button"
+          className={`songs__play${on ? " songs__play--on" : ""}`}
+          onClick={() => play(track)}
+          aria-label={`${on ? "وقف" : "شغّل"} ${title}`}
+        >
+          {on ? (
+            <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden>
+              <rect x="2" y="1.5" width="2.6" height="9" rx="1" fill="currentColor" />
+              <rect x="7.4" y="1.5" width="2.6" height="9" rx="1" fill="currentColor" />
+            </svg>
+          ) : (
+            <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden>
+              <path d="M3.2 1.6 L10.2 6 L3.2 10.4Z" fill="currentColor" />
+            </svg>
+          )}
+        </button>
       </li>
     );
   };
@@ -128,11 +126,11 @@ export default function SongSearch({ rows }: { rows: SongRow[] }) {
 
       {results ? (
         <ol className="songs__list songs__list--search">
-          {results.map((h) => row(h.i, h.t, h.a, h.y, `/album/${h.s}`, h.u))}
+          {results.map((h, i) => row(String(i + 1).replace(/[0-9]/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]), h.i, h.t, h.a, h.y, `/album/${h.s}`, h.u))}
         </ol>
       ) : (
         <ol className="songs__list">
-          {rows.map((s) => row(s.n, s.title, s.album, s.year, s.href, s.src))}
+          {rows.map((s) => row(s.n, s.n, s.title, s.album, s.year, s.href, s.src as string))}
         </ol>
       )}
     </div>
