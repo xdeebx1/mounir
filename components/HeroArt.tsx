@@ -7,8 +7,13 @@ import HeroMotion from "@/components/HeroMotion";
    the same pixel size — same art, a fifth of the weight.
 
    The order is the design's own: sky, the Nile, the boats on the water, the
-   houses in front of them, him, the gold wordmark in front of him, the crown,
-   and the Bakar wall in front of everything. */
+   houses in front of them, him, the gold wordmark, the crown, and the Bakar
+   wall in front of everything.
+
+   The wordmark is the one layer that is not an image: his name is set as live
+   text in Mirza, the closest Arabic display face we can self-host to the gold
+   lettering the design drew, so it keeps a sharp edge at every resolution. The
+   box, the gold and the place in the stack are the design's own. */
 
 const LAYERS: { key: string; desk: string; phone: string }[] = [
   { key: "sky", desk: "desk-01-sky", phone: "phone-01-sky" },
@@ -17,7 +22,6 @@ const LAYERS: { key: string; desk: string; phone: string }[] = [
   { key: "housesL", desk: "desk-03-houses-left", phone: "phone-03-houses-left" },
   { key: "housesR", desk: "desk-04-houses-right", phone: "phone-04-houses-right" },
   { key: "portrait", desk: "desk-07-portrait", phone: "phone-07-portrait" },
-  { key: "wordmark", desk: "10-wordmark-desk", phone: "10-wordmark-phone" },
   { key: "crown", desk: "desk-06-crown", phone: "phone-06-crown" },
   { key: "wall", desk: "desk-08-wall", phone: "phone-08-wall" },
 ];
@@ -33,6 +37,11 @@ export default function HeroArt() {
           </picture>
         </div>
       ))}
+      {/* منـير — mim, nun, one tatweel, yeh, reh (U+0645 U+0646 U+0640 U+064A
+          U+0631). Real text, so the name never softens at any size. */}
+      <div className="hl hl--wordmark">
+        <span className="hero__wm">منـير</span>
+      </div>
       <HeroMotion />
     </div>
   );

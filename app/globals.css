@@ -860,3 +860,15 @@ body:has(.dockstrip){padding-bottom:96px}
 @media (prefers-reduced-motion: reduce){
   .hero__art,.hl,.dz .hero__foot,.dz .hero>.pill,.dz .hero>.credit{animation:none!important;opacity:1;translate:0 0;scale:1}
 }
+
+/* ---- the wordmark, set as text ------------------------------------------ */
+/* His name is live text now, not a picture of it: the design's gold lettering
+   is reproduced with Mirza, self-hosted and preloaded, and the span is placed
+   so its ink lands exactly where the artwork's ink was. The box, the gold
+   (#FEAC01, measured off the artwork) and the z-index are the design's own. */
+@font-face{font-family:"Mirza WM";src:url("/fonts/mirza-wm.woff2") format("woff2");font-weight:700;font-display:block}
+.hero__art{container-type:inline-size}
+.hl--wordmark .hero__wm{position:absolute;left:5.49%;top:-14.98%;display:block;white-space:nowrap;line-height:1;color:#FEAC01;font-family:"Mirza WM","Thmanyah Serif Display",serif;font-weight:700;font-feature-settings:normal;font-variant-ligatures:normal;letter-spacing:0;text-rendering:geometricPrecision;font-size:calc(max(100vw,calc(100svh * 1440 / 846)) * .33694);font-size:33.694cqw}
+@media (max-width:900px){
+  .hl--wordmark .hero__wm{left:5.22%;top:-13.19%;font-size:calc(max(100vw,calc(100svh * 390 / 844)) * .39274);font-size:39.274cqw}
+}

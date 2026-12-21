@@ -54,6 +54,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ar" dir="rtl">
       <head>
+        {/* The hero's wordmark is live text in Mirza; preloading it means the
+            name is painted in its own face on the first frame, with no flash of
+            a fallback and no invisible-text wait. */}
+        <link
+          rel="preload"
+          href="/fonts/mirza-wm.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
         {/* Set before the first paint so the hero's start state and the
             paragraph's faint words are there from the beginning, not applied
             over an already-painted page after hydration. */}
