@@ -3,43 +3,35 @@ import { SONGS, SONGS_META } from "@/lib/content";
 
 const slug = (t: string) => t.replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
 
+/* Markup and classes are the design side's songs section; the rows come from
+   our catalogue and the hrefs are our album routes. */
 export default function Songs() {
   return (
-    <section className="section" id="songs">
+    <section className="sec songs dz" id="songs">
       <div className="wrap">
-        <div className="headblock">
-          <span className="eyebrow">
-            <i /><i /><i />
-            {SONGS_META.eyebrow}
-          </span>
-          <h2 style={{ textAlign: "right" }}>
-            {SONGS_META.title[0]}
-            <br />
-            {SONGS_META.title[1]}
-          </h2>
-          <div style={{ width: "100%", display: "flex", justifyContent: "flex-start", marginTop: 8 }}>
-            <span className="meta">{SONGS_META.count}</span>
+        <div className="sec__head">
+          <span className="eyebrow">{SONGS_META.eyebrow}</span>
+          <div className="row">
+            <h2 className="h2">{SONGS_META.title}</h2>
+            <span className="count">{SONGS_META.count}</span>
           </div>
           <div className="rule" />
-          <div style={{ width: "100%", display: "flex", justifyContent: "flex-start", marginTop: 18 }}>
-            <span className="meta" style={{ textAlign: "right" }}>{SONGS_META.hint}</span>
-          </div>
         </div>
-
-        <div className="songlist">
+        <p className="songs__hint">{SONGS_META.hint}</p>
+        <ol className="songs__list">
           {SONGS.map((s) => (
-            <Link key={s.n} href={`/album/${slug(s.album)}`} className="songrow">
-              <span className="n">{s.n}</span>
-              <span>
-                <div className="t">{s.title}</div>
-                <div className="a">
-                  {s.album} <b>{s.year}</b>
-                </div>
-              </span>
-              <span className="arrow" aria-hidden>←</span>
-            </Link>
+            <li key={s.n}>
+              <Link href={`/album/${slug(s.album)}`}>
+                <span className="n">{s.n}</span>
+                <span className="txt">
+                  <b>{s.title}</b>
+                  <i>{s.album} <s>{s.year}</s></i>
+                </span>
+                <span className="go" aria-hidden="true">←</span>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

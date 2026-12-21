@@ -1,4 +1,11 @@
-@import "./hero-design.css";
+@import "./design-all.css";
+@font-face{font-family:Thmanyah;src:url("/fonts/thmanyah-Regular.woff2") format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:Thmanyah;src:url("/fonts/thmanyah-Medium.woff2") format("woff2");font-weight:500;font-display:block}
+@font-face{font-family:Thmanyah;src:url("/fonts/thmanyah-Bold.woff2") format("woff2");font-weight:700;font-display:block}
+@font-face{font-family:Thmanyah;src:url("/fonts/thmanyah-Black.woff2") format("woff2");font-weight:900;font-display:block}
+@font-face{font-family:"Thmanyah Serif";src:url("/fonts/thmanyah-SerifBold.woff2") format("woff2");font-weight:700;font-display:block}
+@font-face{font-family:"Thmanyah Serif";src:url("/fonts/thmanyah-SerifBlack.woff2") format("woff2");font-weight:900;font-display:block}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

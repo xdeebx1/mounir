@@ -1,0 +1,149 @@
+[
+ {
+  "kind": "film",
+  "label": "حدوتة مصرية",
+  "page": "حدوتة مصرية (فلم)",
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ {
+  "kind": "film",
+  "label": "اليوم السادس",
+  "page": "اليوم السادس (فلم)",
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ {
+  "kind": "film",
+  "label": "يوم مر ويوم حلو",
+  "page": "يوم مر ويوم حلو (فلم)",
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ {
+  "kind": "film",
+  "label": "شباب ع كف عفريت",
+  "page": "شباب على كف عفريت",
+  "candidates": []
+ },
+ {
+  "kind": "film",
+  "label": "اشتباه",
+  "page": "اشتباه (فلم)",
+  "candidates": [
+   "ملف:1990s.png",
+   "ملف:Aishtibah ELCINEMA.jpg",
+   "ملف:Concorde on Bristol.jpg"
+  ],
+  "file": "ملف:1990s.png",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/1990s.png?utm_source=ar.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/44/1990s.png?utm_source=ar.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "w": 800,
+  "h": 600,
+  "licence": "CC BY-SA 4.0",
+  "artist": "Mind2mind",
+  "desc_url": "https://commons.wikimedia.org/wiki/File:1990s.png"
+ },
+ {
+  "kind": "film",
+  "label": "حكايات الغريب",
+  "page": "حكايات الغريب (فلم)",
+  "candidates": [
+   "ملف:غلاف حكايات الغريب (1992).jpg"
+  ],
+  "file": "ملف:غلاف حكايات الغريب (1992).jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/ar/1/10/%D8%BA%D9%84%D8%A7%D9%81_%D8%AD%D9%83%D8%A7%D9%8A%D8%A7%D8%AA_%D8%A7%D9%84%D8%BA%D8%B1%D9%8A%D8%A8_%281992%29.jpg?utm_source=ar.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://upload.wikimedia.org/wikipedia/ar/1/10/%D8%BA%D9%84%D8%A7%D9%81_%D8%AD%D9%83%D8%A7%D9%8A%D8%A7%D8%AA_%D8%A7%D9%84%D8%BA%D8%B1%D9%8A%D8%A8_%281992%29.jpg?utm_source=ar.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "w": 267,
+  "h": 400,
+  "licence": "استعمال عادل",
+  "artist": "اتحاد الإذاعة والتليفزيون المصري\n",
+  "desc_url": "https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81:%D8%BA%D9%84%D8%A7%D9%81_%D8%AD%D9%83%D8%A7%D9%8A%D8%A7%D8%AA_%D8%A7%D9%84%D8%BA%D8%B1%D9%8A%D8%A8_(1992).jpg"
+ },
+ {
+  "kind": "film",
+  "label": "ليه يا هرم",
+  "page": "ليه يا هرم",
+  "candidates": []
+ },
+ {
+  "kind": "film",
+  "label": "البحث عن توت عنخ آمون",
+  "page": "البحث عن توت عنخ آمون (فلم)",
+  "candidates": []
+ },
+ {
+  "kind": "film",
+  "label": "المصير",
+  "page": "المصير (فلم)",
+  "candidates": [
+   "ملف:1990s.png",
+   "ملف:غلاف المصير (1997).jpg"
+  ],
+  "file": "ملف:1990s.png",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/1990s.png?utm_source=ar.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/44/1990s.png?utm_source=ar.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "w": 800,
+  "h": 600,
+  "licence": "CC BY-SA 4.0",
+  "artist": "Mind2mind",
+  "desc_url": "https://commons.wikimedia.org/wiki/File:1990s.png"
+ },
+ {
+  "kind": "film",
+  "label": "دنيا",
+  "page": "دنيا (فلم)",
+  "candidates": []
+ },
+ {
+  "kind": "film",
+  "label": "مفيش غير كده",
+  "page": "مفيش غير كده",
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ {
+  "kind": "play",
+  "label": "الملك هو الملك",
+  "page": "الملك هو الملك (مسرحية)",
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ {
+  "kind": "play",
+  "label": "ملك الشحاتين",
+  "page": "ملك الشحاتين",
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ {
+  "kind": "play",
+  "label": "مساء الخير يا مصر",
+  "page": "مساء الخير يا مصر",
+  "candidates": []
+ },
+ {
+  "kind": "series",
+  "label": "علي عليوة",
+  "page": "علي عليوة (مسلسل)",
+  "candidates": []
+ },
+ {
+  "kind": "series",
+  "label": "جمهورية زفتى",
+  "page": "جمهورية زفتى (مسلسل)",
+  "candidates": [
+   "ملف:1990s.png",
+   "ملف:P Television.png",
+   "ملف:جمهورية زفتى.jpg"
+  ],
+  "file": "ملف:1990s.png",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/1990s.png?utm_source=ar.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/44/1990s.png?utm_source=ar.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "w": 800,
+  "h": 600,
+  "licence": "CC BY-SA 4.0",
+  "artist": "Mind2mind",
+  "desc_url": "https://commons.wikimedia.org/wiki/File:1990s.png"
+ },
+ {
+  "kind": "series",
+  "label": "المغني",
+  "page": "المغني (مسلسل)",
+  "candidates": []
+ }
+]
