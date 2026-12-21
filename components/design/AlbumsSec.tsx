@@ -5,15 +5,15 @@ import Link from "next/link";
    point at different places. */
 const SLEEVES = [
   { slug: "1", title: "علموني عنيكي", year: "١٩٧٧", cover: "/img/covers/علموني_عنيكي.webp" },
-  { slug: "2", title: "بنتولد", year: "١٩٧٨", designed: true },
+  { slug: "2", title: "بنتولد", year: "١٩٧٨", cover: "/img/covers/بنتولد.webp" },
   { slug: "4", title: "إتكلمي", year: "١٩٨٣", cover: "/img/covers/اتكلمي.webp" },
   { slug: "5", title: "بريء", year: "١٩٨٦", cover: "/img/covers/برئ.webp" },
   { slug: "6", title: "وسط الدايرة", year: "١٩٨٧", cover: "/img/covers/وسط_الدايرة.webp" },
   { slug: "7", title: "شيكولاتة", year: "١٩٨٩", cover: "/img/covers/شوكولاتة.webp" },
-  { slug: "10", title: "أسامينا", year: "١٩٩١ — مجمّع", designed: true },
+  { slug: "10", title: "أسامينا", year: "١٩٩١ — مجمّع", cover: "/img/covers/أسامينا.webp" },
   { slug: "14", title: "الطول واللون والحرية", year: "١٩٩٢", cover: "/img/covers/الطول.webp" },
   { slug: "15", title: "إفتح قلبك", year: "١٩٩٤", cover: "/img/covers/افتح_قلبك.webp" },
-  { slug: "19", title: "الفرحة", year: "١٩٩٩", designed: true },
+  { slug: "19", title: "الفرحة", year: "١٩٩٩", cover: "/img/covers/الفرحة.webp" },
   { slug: "20", title: "في عشق البنات", year: "٢٠٠٠", cover: "/img/covers/عشق_البنات.webp" },
 ];
 
