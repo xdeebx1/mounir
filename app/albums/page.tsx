@@ -2,6 +2,7 @@ import Link from "next/link";
 import Page from "@/components/Page";
 import AlbumsSec from "@/components/design/AlbumsSec";
 import SinglesList from "@/components/SinglesList";
+import AllAlbums from "@/components/AllAlbums";
 import { ALBUMS, ar } from "@/lib/catalogue";
 import { getManifest } from "@/lib/audio";
 import { singles } from "@/lib/singles";
@@ -31,15 +32,7 @@ export default async function AlbumsPage() {
             <h2>كل الألبومات</h2>
             <span>{ar(ALBUMS.length)} ألبوم</span>
           </div>
-          <div className="alplist" style={{ marginTop: 20 }}>
-            {ALBUMS.map((a) => (
-              <Link href={`/album/${a.slug}`} className="alplist-row" key={a.slug}>
-                <span className="alplist-yr">{a.year}</span>
-                <b>{a.title}</b>
-                <span className="alplist-n">{ar(a.tracks.length)} أغانٍ</span>
-              </Link>
-            ))}
-          </div>
+          <AllAlbums skip={["1","2","4","5","6","7","10","14","15","19","20"]} />
         </div>
       </section>
     </Page>
