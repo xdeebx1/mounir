@@ -35,9 +35,11 @@ export default function HomeStory() {
             contained at its own 848 and starts only on a click. */}
         <div className="home__films">
           <span className="eyebrow">الفيلم</span>
-          {FILMS.map((f) => (
-            <FilmBlock key={f.slug} film={f} />
-          ))}
+          <div className="home__films__grid">
+            {FILMS.map((f) => (
+              <FilmBlock key={f.slug} film={f} />
+            ))}
+          </div>
         </div>
 
         <p className="home__note">{HOME_STORY.note}</p>

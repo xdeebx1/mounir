@@ -899,3 +899,19 @@ body:has(.dockstrip){padding-bottom:96px}
   .film__foot{flex-direction:column;align-items:flex-start;gap:6px}
   .film__play{width:54px;height:54px}
 }
+
+/* the band reads as one row of three, so all three clips are in front of him at
+   once; the phone stacks them, one card at a time */
+@media (min-width:901px){
+  .home__films__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,30px);align-items:start}
+  .home__films .film+.film{margin-top:0;padding-top:0;border-top:0}
+  .home__films .film__head{flex-direction:column;align-items:flex-start;gap:4px}
+  .home__films .film h2{font-size:clamp(19px,1.75vw,27px);line-height:1.2}
+  .home__films .film__meta{font-size:12px;padding-bottom:0}
+  .home__films .film__rule{margin-top:12px}
+  .home__films .film__stage{margin-top:14px}
+  .home__films .film__quote,.home__films .film__sound{display:none}
+  .home__films .film__bar{gap:10px;margin-top:10px;padding-top:10px}
+  .home__films .film__foot{padding-top:8px;font-size:12px}
+  .home__films .film__time{font-size:12px}
+}
