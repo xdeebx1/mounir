@@ -1,3 +1,24 @@
+/* The timeline. Each row that marks a work carries that work's own artwork —
+   the album sleeve or the poster the site already holds — so the road has
+   pictures without inventing any. Rows with no artwork we own stay type-only. */
+
+type Row = { n: string; year: string; title: string; text: string; art?: string; alt?: string; key?: boolean };
+
+const ROWS: Row[] = [
+  { n: "٠١", year: "١٩٥٤", title: "مولده في منشية النوبة بأسوان", text: "اتولد يوم ١٠ أكتوبر في منشية النوبة بأسوان." },
+  { n: "٠٢", year: "الستينات", title: "السد العالي وغرق قرى النوبة", text: "أسرته انتقلت مع أهل النوبة واستقرّت في القاهرة، وفيها درس." },
+  { n: "٠٣", year: "١٩٧٧", title: "«علموني عنيكي» — أول ألبوم", text: "بعد ما عبد الرحيم منصور سمعه، وأحمد منيب درّبه على ألحان النوبة.", art: "/img/covers/علموني_عنيكي.webp", alt: "غلاف ألبوم علموني عنيكي" },
+  { n: "٠٤", year: "١٩٨١", title: "«شبابيك» مع يحيى خليل", text: "النقطة اللي اتحوّل فيها لمشروع غنائي كامل: «الليلة يا سمرا»، «شجر الليمون».", art: "/img/covers/شبابيك.webp", alt: "غلاف ألبوم شبابيك" },
+  { n: "٠٥", year: "١٩٨٢", title: "«حدوتة مصرية» — أول فيلم مع يوسف شاهين", text: "وبعدها «اليوم السادس» ١٩٨٦ و«المصير» ١٩٩٧.", art: "/img/stage/حدوتة-مصرية.webp", alt: "بوستر فيلم حدوتة مصرية" },
+  { n: "٠٦", year: "١٩٨٨", title: "«الملك هو الملك» — واللقب", text: "المسرحية اللي اتعرضت في ١٩٨٨، ومنها بقى «الكينج». أعيد عرضها ٢٠٠٦.", art: "/img/stage/الملك-هو-الملك.webp", alt: "صورة من عرض الملك هو الملك", key: true },
+  { n: "٠٧", year: "١٩٩٢", title: "«الطول واللون والحرية»", text: "ألبوم بقى جملة يرددها الناس لحد النهارده.", art: "/img/covers/الطول.webp", alt: "غلاف ألبوم الطول واللون والحرية" },
+  { n: "٠٨", year: "١٩٩٤", title: "«أفتح قلبك»", text: "ومنه «لو بطلنا نحلم» و«يابا يابا» و«ياهل ترى».", art: "/img/covers/افتح_قلبك.webp", alt: "غلاف ألبوم إفتح قلبك" },
+  { n: "٠٩", year: "١٩٩٨", title: "تتر «بكار»", text: "غنّى مقدمة ونهاية المسلسل الكرتوني، وبقى الصوت اللي حفظه الأطفال." },
+  { n: "١٠", year: "٢٠٠٣", title: "«أحمر شفايف»", text: "ومنه «إقرار» و«شمندورة»، وحقق مبيعات كبيرة." },
+  { n: "١١", year: "٢٠١٧", title: "«الروح للروح دايماً بتحن»", text: "ألبوم ٢٠١٧." },
+  { n: "١٢", year: "٢٠٢٦", title: "رحل في ٢١ ديسمبر", text: "عن ٧٢ سنة، ونعته وزارة الثقافة المصرية.", key: true },
+];
+
 export default function RoadSec() {
   return (
 <section className="sec road" id="road">
@@ -12,18 +33,20 @@ export default function RoadSec() {
       </div>
 
       <div className="tl">
-        <div className="tl__row"><span className="tl__n" aria-hidden="true">٠١</span><div className="tl__y">١٩٥٤</div><div className="tl__b"><b>مولده في منشية النوبة بأسوان</b><p>اتولد يوم ١٠ أكتوبر في منشية النوبة بأسوان.</p></div></div>
-        <div className="tl__row"><span className="tl__n" aria-hidden="true">٠٢</span><div className="tl__y">الستينات</div><div className="tl__b"><b>السد العالي وغرق قرى النوبة</b><p>أسرته انتقلت مع أهل النوبة واستقرّت في القاهرة، وفيها درس.</p></div></div>
-        <div className="tl__row"><span className="tl__n" aria-hidden="true">٠٣</span><div className="tl__y">١٩٧٧</div><div className="tl__b"><b>«علموني عنيكي» — أول ألبوم</b><p>بعد ما عبد الرحيم منصور سمعه، وأحمد منيب درّبه على ألحان النوبة.</p></div></div>
-        <div className="tl__row"><span className="tl__n" aria-hidden="true">٠٤</span><div className="tl__y">١٩٨١</div><div className="tl__b"><b>«شبابيك» مع يحيى خليل</b><p>النقطة اللي اتحوّل فيها لمشروع غنائي كامل: «الليلة يا سمرا»، «شجر الليمون».</p></div></div>
-        <div className="tl__row"><span className="tl__n" aria-hidden="true">٠٥</span><div className="tl__y">١٩٨٢</div><div className="tl__b"><b>«حدوتة مصرية» — أول فيلم مع يوسف شاهين</b><p>وبعدها «اليوم السادس» ١٩٨٦ و«المصير» ١٩٩٧.</p></div></div>
-        <div className="tl__row" data-key="true"><span className="tl__n" aria-hidden="true">٠٦</span><div className="tl__y">١٩٨٨</div><div className="tl__b"><b>«الملك هو الملك» — واللقب</b><p>المسرحية اللي اتعرضت في عُرضت ١٩٨٨، ومنها بقى «الكينج». أعيد عرضها ٢٠٠٦.</p></div></div>
-        <div className="tl__row"><span className="tl__n" aria-hidden="true">٠٧</span><div className="tl__y">١٩٩٢</div><div className="tl__b"><b>«الطول واللون والحرية»</b><p>ألبوم بقى جملة يرددها الناس لحد النهارده.</p></div></div>
-        <div className="tl__row"><span className="tl__n" aria-hidden="true">٠٨</span><div className="tl__y">١٩٩٤</div><div className="tl__b"><b>«أفتح قلبك»</b><p>ومنه «لو بطلنا نحلم» و«يابا يابا» و«ياهل ترى».</p></div></div>
-        <div className="tl__row"><span className="tl__n" aria-hidden="true">٠٩</span><div className="tl__y">١٩٩٨</div><div className="tl__b"><b>تتر «بكار»</b><p>غنّى مقدمة ونهاية المسلسل الكرتوني، وبقى الصوت اللي حفظه الأطفال.</p></div></div>
-        <div className="tl__row"><span className="tl__n" aria-hidden="true">١٠</span><div className="tl__y">٢٠٠٣</div><div className="tl__b"><b>«أحمر شفايف»</b><p>ومنه «إقرار» و«شمندورة»، وحقق مبيعات كبيرة.</p></div></div>
-        <div className="tl__row"><span className="tl__n" aria-hidden="true">١١</span><div className="tl__y">٢٠١٧</div><div className="tl__b"><b>«الروح للروح دايماً بتحن»</b><p>ألبوم ٢٠١٧.</p></div></div>
-        <div className="tl__row" data-key="true"><span className="tl__n" aria-hidden="true">١٢</span><div className="tl__y">٢٠٢٦</div><div className="tl__b"><b>رحل في ٢١ ديسمبر</b><p>عن ٧٢ سنة، ونعته وزارة الثقافة المصرية.</p></div></div>
+        {ROWS.map((r) => (
+          <div key={r.n} className={`tl__row${r.art ? " tl__row--art" : ""}`} data-key={r.key ? "true" : undefined}>
+            <span className="tl__n" aria-hidden="true">{r.n}</span>
+            <div className="tl__y">{r.year}</div>
+            <div className="tl__b">
+              {r.art ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img className="tl__art" src={r.art} alt={r.alt ?? ""} loading="lazy" decoding="async" />
+              ) : null}
+              <b>{r.title}</b>
+              <p>{r.text}</p>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   </section>

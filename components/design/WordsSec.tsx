@@ -13,10 +13,14 @@ export default function WordsSec() {
           <cite>من أغنية <b>«على صوتك بالغنا»</b></cite>
         </blockquote>
         <blockquote className="q">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="q__art" src="/img/covers/افتح_قلبك.webp" alt="غلاف ألبوم إفتح قلبك" loading="lazy" decoding="async" />
           <p>لو بطلنا نحلم نموت.</p>
           <cite>من أغنية <b>«لو بطلنا نحلم»</b> — ألبوم «أفتح قلبك» ١٩٩٤</cite>
         </blockquote>
         <blockquote className="q">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="q__art" src="/img/covers/الفرحة.webp" alt="غلاف ألبوم الفرحة" loading="lazy" decoding="async" />
           <p>الدنيا لو جارحة، لونها لون فرحة.</p>
           <cite>من أغنية <b>«الفرحة»</b> — ١٩٩٩</cite>
         </blockquote>

@@ -770,3 +770,13 @@ body:has(.dockstrip){padding-bottom:96px}
    takes the eyebrow's own gap rather than the full block gap. */
 .dz .life .sec__head{margin-bottom:clamp(14px,1.8vw,24px);gap:0}
 .dz .life .sec__head+.life__type{margin-top:clamp(10px,1.4vw,18px)}
+
+/* /road: a row that marks a work shows that work's own artwork. */
+.dz .tl__row--art .tl__b{display:grid;grid-template-columns:clamp(58px,5.4vw,78px) 1fr;column-gap:clamp(12px,1.4vw,20px);row-gap:4px;align-items:start}
+.dz .tl__art{grid-row:1 / span 2;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:10px;background:var(--nile-1);box-shadow:0 10px 22px -16px rgb(0 0 0 / .6)}
+@media (max-width:640px){
+  .dz .tl__row--art .tl__b{grid-template-columns:48px 1fr;column-gap:10px}
+}
+/* /words: the quote carries the sleeve of the album it comes from. */
+.q{position:relative}
+.q__art{float:left;width:clamp(74px,7vw,104px);height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:12px;margin:4px 0 10px 18px;box-shadow:0 12px 26px -18px rgb(0 0 0 / .55)}

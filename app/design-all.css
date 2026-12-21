@@ -202,7 +202,6 @@
 .dz .films li,.dz .works li{display:grid;gap:10px;align-content:start}
 .dz .films figure,.dz .works figure{position:relative;border-radius:14px;overflow:hidden;background:#0b2f43;box-shadow:0 18px 32px -24px rgb(0 0 0 / .9)}
 .dz .films figure{aspect-ratio:2/3}
-.dz .works figure{aspect-ratio:2/3}
 .dz .works figure{aspect-ratio:4/3}
 .dz .films img,.dz .works img{width:100%;height:100%;object-fit:cover;display:block}
 .dz .films .cap b,.dz .works .cap b{display:block;font-size:13.5px;color:#fff;font-weight:600;line-height:1.45}
