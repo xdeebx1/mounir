@@ -815,6 +815,13 @@ body:has(.dockstrip){padding-bottom:96px}
 .hero__art{position:relative;width:100%;z-index:0;pointer-events:none;overflow:hidden;--p:0}
 .hero__photo{display:block;width:100%;height:auto;scale:calc(1 + .02 * var(--p));animation:heroRise 1.15s cubic-bezier(.22,1,.36,1) both}
 
+/* the desktop keeps the design's own arrangement: the text block, the play
+   button and the credit sit over the picture, at the foot of the band. On the
+   phone they start under the band instead, which is what he asked for. */
+@media (min-width:901px){
+  .hero#top .hero__foot{position:absolute;left:0;right:0;bottom:0;z-index:4}
+}
+
 /* the opening: the picture rises into place and the site's own text block
    settles under it, in the order it always did */
 @keyframes heroRise{from{opacity:0;translate:0 4%}to{opacity:1;translate:0 0}}
