@@ -3,6 +3,9 @@ import { ar } from "@/lib/catalogue";
 import { getManifest } from "@/lib/audio";
 import { buildIndex, trackByTitle } from "@/lib/tracks";
 import SongSearch, { type SongRow } from "@/components/SongSearch";
+import Themes, { type ThemeRow } from "@/components/Themes";
+import { THEMES } from "@/lib/themes";
+import { singles } from "@/lib/singles";
 
 /* The songs he knows first, then the rest of the curated list. Every row takes
    its album and its file from the catalogue, and the search box reads the whole
@@ -31,6 +34,18 @@ export default async function Songs() {
     ];
   });
 
+  // themes: the ones the archive holds audio for, and no others
+  const norm = (v: string) => v.replace(/[\u064B-\u0652\u0640]/g, "").replace(/[^\p{L}\p{N}]/gu, "").toLowerCase();
+  const themeRows: ThemeRow[] = [
+    ...singles(manifest.entries)
+      .filter((s) => s.src && s.title.includes("تتر"))
+      .map((s) => ({ key: norm(s.title), title: s.title, work: "حد أقصى", year: "٢٠٢٥", src: s.src as string })),
+    ...THEMES.map((t) => {
+      const hit = manifest.entries.find((e) => e.url && e.title && norm(e.title).includes(norm(t.title)));
+      return hit ? { key: norm(t.title), title: t.title, work: t.work, year: t.year, note: t.note, src: hit.url as string } : null;
+    }).filter((v): v is ThemeRow => Boolean(v)),
+  ];
+
   const rank = (title: string) => {
     const i = FAMOUS.findIndex((f) => title.includes(f));
     return i === -1 ? FAMOUS.length + 1 : i;
@@ -50,6 +65,7 @@ export default async function Songs() {
         </div>
         <p className="songs__hint">{SONGS_META.hint}</p>
         <SongSearch rows={ordered} />
+        <Themes rows={themeRows} />
       </div>
     </section>
   );
