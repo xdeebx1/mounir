@@ -826,9 +826,9 @@ body:has(.dockstrip){padding-bottom:96px}
 .film__range:focus-visible{outline:2px solid var(--sun-deep);outline-offset:4px}
 .film__time{flex:0 0 auto;font-size:13px;color:var(--ink-3);white-space:nowrap}
 .film__sound{flex:0 0 auto;font-size:13px;color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:7px 14px;white-space:nowrap}
-.film__quote{max-width:848px;margin:clamp(30px,4.4vw,56px) auto 0;padding:0;border:0}
-.film__quote q{display:block;font-family:"Thmanyah Serif Display",serif;font-weight:900;font-size:clamp(21px,2.5vw,33px);line-height:1.75;color:var(--ink);quotes:none}
-.film__quote cite{display:block;margin-top:14px;font-style:normal;font-size:13px;color:var(--ink-3)}
+.dz .film__quote{max-width:848px;margin:clamp(30px,4.4vw,56px) auto 0;padding:0;border:0}
+.dz .film__quote q{display:block;font-family:"Thmanyah Serif Display",serif;font-weight:900;font-size:clamp(21px,2.5vw,33px);line-height:1.75;color:var(--ink);quotes:none}
+.dz .film__quote cite{display:block;margin-top:14px;font-style:normal;font-size:13px;color:var(--ink-3)}
 .film-sec .film+.film{margin-top:clamp(64px,9vw,120px);padding-top:clamp(44px,6vw,84px);border-top:1px solid var(--line)}
 
 /* the home band: both films inside الحكاية, between the three beats and the
