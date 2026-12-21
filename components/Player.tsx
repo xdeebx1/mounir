@@ -1,8 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { attach, getState, play, subscribe, toggle, type Track } from "@/lib/player";
-import { findSong, songUrl, type AudioManifest } from "@/lib/audio";
-import { AUDIO_MANIFEST_URL, OPENING_SONG, OPENING_SONG_ID } from "@/lib/config";
+import { playOpening } from "@/lib/opening";
 
 /**
  * «الأسطوانة» — the record, not a bar.
@@ -33,17 +32,7 @@ export default function Player({ dock = false }: { dock?: boolean }) {
     async function start() {
       if (!armed) return;
       off();
-      if (getState().track) return;
-      try {
-        const res = await fetch(AUDIO_MANIFEST_URL, { cache: "no-store" });
-        if (!res.ok) return;
-        const data = (await res.json()) as AudioManifest;
-        const found = findSong(data, OPENING_SONG_ID);
-        if (!found) return;
-        play({ ...OPENING_SONG, src: songUrl(found) });
-      } catch {
-        // No manifest yet: the dock stays idle and honest.
-      }
+      await playOpening();
     }
     const EVENTS = ["scroll", "wheel", "pointerdown", "touchstart", "keydown"] as const;
     EVENTS.forEach((e) => window.addEventListener(e, start, { passive: true }));

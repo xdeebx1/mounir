@@ -14,7 +14,7 @@ export async function generateStaticParams() {
 export default async function AlbumPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const manifest = await getManifest();
-  const album = getAlbum(slug, manifest.songs);
+  const album = getAlbum(slug, manifest.entries);
 
   if (!album) {
     return (

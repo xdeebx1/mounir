@@ -1,5 +1,6 @@
 import { ALBUMS, ar, type CatalogueAlbum } from "./catalogue";
-import { songUrl, type ManifestSong } from "./audio";
+import type { ManifestEntry } from "./audio";
+import { buildIndex } from "./tracks";
 
 export type AlbumTrack = {
   no: number;
@@ -45,14 +46,11 @@ const NOTES: Record<string, string> = {
 /** Tracks a source we hold says no recording of exists. */
 const NO_RECORDING = new Set(["3:4"]);
 
-function build(a: CatalogueAlbum, manifest: ManifestSong[]): AlbumDetail {
+function build(a: CatalogueAlbum, entries: ManifestEntry[]): AlbumDetail {
+  const index = buildIndex(entries).filter((t) => t.albumNo === a.n);
   const tracks: AlbumTrack[] = a.tracks.map((t) => {
     const key = `${a.n}:${t.no}`;
-    const m =
-      manifest.find((x) => x.id === `${a.n}-${String(t.no).padStart(2, "0")}`) ??
-      manifest.find((x) => x.id === `${a.slug}/${t.no}`) ??
-      manifest.find((x) => x.id === t.title);
-    const src = m ? songUrl(m) : undefined;
+    const src = index.find((x) => x.no === t.no)?.src;
     return {
       no: t.no,
       title: t.title,
@@ -76,9 +74,9 @@ function build(a: CatalogueAlbum, manifest: ManifestSong[]): AlbumDetail {
   };
 }
 
-export function getAlbum(slug: string, manifest: ManifestSong[] = []): AlbumDetail | null {
+export function getAlbum(slug: string, entries: ManifestEntry[] = []): AlbumDetail | null {
   const a = ALBUMS.find((x) => x.slug === slug);
-  return a ? build(a, manifest) : null;
+  return a ? build(a, entries) : null;
 }
 
 export function allAlbumSlugs(): string[] {

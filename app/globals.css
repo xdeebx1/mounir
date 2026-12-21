@@ -551,7 +551,13 @@ body{padding-bottom:clamp(36px,4vw,60px)}
 .hero-word{left:7%;font-size:clamp(120px,14.5vw,240px)}
 
 /* the wordmark's own paint must not spill: keep the box and the glyphs together */
-.hero-word{letter-spacing:0;overflow:hidden}
+.hero-word{letter-spacing:0;overflow:hidden;padding-inline-end:.3em}
 @media (max-width:900px){
   .hero-word{left:50%;right:auto;inset-inline-end:auto;transform:translateX(-50%);top:10%;bottom:auto;font-size:clamp(68px,23vw,120px);overflow:visible}
 }
+
+/* portrait shadow: keep the blur inside the filter region so its edge never
+   shows as a band across the headline, and fade the feet without turning the
+   shadow into a rectangle */
+.hero-portrait{-webkit-mask-image:linear-gradient(to bottom,#000 86%,rgb(0 0 0/.35) 96%,transparent 100%);mask-image:linear-gradient(to bottom,#000 86%,rgb(0 0 0/.35) 96%,transparent 100%)}
+.hero-portrait img{filter:drop-shadow(0 16px 28px rgb(0 0 0 / .38))}

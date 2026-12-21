@@ -1,6 +1,6 @@
 "use client";
 import { HERO } from "@/lib/content";
-import { playSong } from "@/lib/audio";
+import { playOpening } from "@/lib/opening";
 
 export default function Hero() {
   return (
@@ -27,9 +27,8 @@ export default function Hero() {
           <div className="hero-tag">{HERO.tag}</div>
           <button
             className="pill"
-            data-placeholder="audio-player"
-            onClick={() => playSong("top")}
-            title="المشغّل لسه مستني التصميم بتاعه"
+            onClick={() => void playOpening()}
+            title="شغّل الأغاني"
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
               <path d="M3 9.5V6.5" stroke="#1b1511" strokeWidth="1.6" strokeLinecap="round" />

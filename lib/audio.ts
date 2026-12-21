@@ -1,64 +1,94 @@
 import { AUDIO_BASE_URL, AUDIO_MANIFEST_URL } from "./config";
 
 /**
- * Audio layer — wired, not played.
+ * Audio is data, not markup.
  *
- * The player itself is held back on purpose: the design for it has not been
- * approved yet. What is here is the data contract only, so the real player is a
- * component swap and not a rewrite.
+ * The files live in `xdeebx1/mounir-media` and are read through the CDN base in
+ * `config.ts`. This module owns the one manifest shape the site reads, and
+ * normalises whatever the archive hands us into it, so a new manifest is a URL
+ * swap and never a code change.
  *
- * manifest.json (in the media repo, at <AUDIO_BASE_URL>/manifest.json):
- * {
- *   "songs": [
- *     { "id": "ala-sawtak-belghana", "file": "01-ala-sawtak-belghana.mp3", "bytes": 4382912 }
- *   ]
- * }
+ * Accepted on the way in:
+ *   { "songs":  [ { "id": "3-01", "file": "shababik/01.mp3", "bytes": 1 } ] }
+ *   { "tracks": [ { "album_no": 3, "track_no": 1, "title": "…", "url": "https://…" } ] }
+ *   { "tracks": [ { "album": "شبابيك", "track_no": 1, "title": "…", "file": "shababik/01.mp3" } ] }
+ *   a bare array of any of the above.
+ *
+ * Out comes one normalised entry per track:
+ *   { id?, albumNo?, albumTitle?, no?, title?, url }
  */
-export type ManifestSong = {
-  id: string;
-  file: string;
-  bytes?: number;
+export type ManifestEntry = {
+  /** our track id, when the manifest carries one */
+  id?: string;
+  albumNo?: number;
+  albumTitle?: string;
+  no?: number;
+  title?: string;
+  /** absolute URL, or a path relative to AUDIO_BASE_URL */
+  url?: string;
 };
 
-export type AudioManifest = { songs: ManifestSong[] };
+export type AudioManifest = { entries: ManifestEntry[] };
 
-export const EMPTY_MANIFEST: AudioManifest = { songs: [] };
+export const EMPTY_MANIFEST: AudioManifest = { entries: [] };
 
-/** Resolve a song's public URL: base URL + the path from the manifest. */
-export function songUrl(song: ManifestSong): string {
-  return `${AUDIO_BASE_URL.replace(/\/$/, "")}/${song.file.replace(/^\//, "")}`;
+const num = (v: unknown): number | undefined => {
+  const n = typeof v === "string" ? Number(v.replace(/[^\d]/g, "")) : Number(v);
+  return Number.isFinite(n) && n > 0 ? n : undefined;
+};
+
+const str = (v: unknown): string | undefined =>
+  typeof v === "string" && v.trim() ? v.trim() : undefined;
+
+/** Absolute URL wins; a bare path is resolved against the audio base. */
+export function resolveUrl(raw: string): string {
+  if (/^https?:\/\//i.test(raw)) return raw;
+  return `${AUDIO_BASE_URL.replace(/\/$/, "")}/${raw.replace(/^\//, "")}`;
 }
 
-/** Read the manifest at build/run time. Returns empty until the files land. */
+function normalise(row: Record<string, unknown>): ManifestEntry | null {
+  const url = str(row.url) ?? str(row.src) ?? str(row.audio_url) ?? str(row.file);
+  const id = str(row.id) ?? str(row.track_id);
+  const albumNo = num(row.album_no ?? row.albumNo ?? row.album_number);
+  const no = num(row.track_no ?? row.trackNo ?? row.no ?? row.position);
+  const title = str(row.title_ar) ?? str(row.title) ?? str(row.name);
+  const albumTitle = str(row.album_title) ?? str(row.album) ?? str(row.album_ar);
+  if (!id && !albumNo && !albumTitle && !title) return null;
+  return {
+    id,
+    albumNo,
+    albumTitle,
+    no,
+    title,
+    url: url ? resolveUrl(url) : undefined,
+  };
+}
+
+export function parseManifest(data: unknown): AudioManifest {
+  const rows: unknown[] = Array.isArray(data)
+    ? data
+    : Array.isArray((data as { songs?: unknown[] })?.songs)
+      ? (data as { songs: unknown[] }).songs
+      : Array.isArray((data as { tracks?: unknown[] })?.tracks)
+        ? (data as { tracks: unknown[] }).tracks
+        : [];
+  const entries: ManifestEntry[] = [];
+  for (const row of rows) {
+    if (row && typeof row === "object") {
+      const e = normalise(row as Record<string, unknown>);
+      if (e) entries.push(e);
+    }
+  }
+  return { entries };
+}
+
+/** Read the manifest. Empty until the files land — never a thrown page. */
 export async function getManifest(): Promise<AudioManifest> {
   try {
-    const res = await fetch(AUDIO_MANIFEST_URL, { next: { revalidate: 3600 } });
+    const res = await fetch(AUDIO_MANIFEST_URL, { next: { revalidate: 300 } });
     if (!res.ok) return EMPTY_MANIFEST;
-    const data = (await res.json()) as AudioManifest;
-    return Array.isArray(data?.songs) ? data : EMPTY_MANIFEST;
+    return parseManifest(await res.json());
   } catch {
     return EMPTY_MANIFEST;
   }
-}
-
-/** Player entry point — intentionally a no-op until the player design lands. */
-export function playSong(_songId: string): void {
-  if (process.env.NODE_ENV !== "production") {
-    // eslint-disable-next-line no-console
-    console.info("[audio] player not built yet — see /album/[slug] placeholder");
-  }
-}
-
-/**
- * Find a song in the manifest by id. The media manifest may key the opening
- * song a few ways, so the match falls back to the file name — but it never
- * falls back to "whatever song is first", because playing the wrong song is
- * worse than playing nothing.
- */
-export function findSong(manifest: AudioManifest, id: string): ManifestSong | undefined {
-  const want = id.toLowerCase();
-  return manifest.songs.find((s) => {
-    const key = `${s.id ?? ""} ${s.file ?? ""}`.toLowerCase();
-    return key.includes(want) || key.includes("ghayeb") || key.includes("ghaeb") || key.includes("ghayb");
-  });
 }

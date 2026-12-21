@@ -32,10 +32,5 @@ export const SITE = {
  * Wired by id, not by URL: its file path comes from the manifest like every
  * other song.
  */
-export const OPENING_SONG_ID = "el-ghayeb";
-export const OPENING_SONG = {
-  id: OPENING_SONG_ID,
-  title: "اللي غايب (لقيتك فين)",
-  album: "الروح للروح دايماً بتحن",
-  year: "٢٠١٧",
-};
+/** Track 10 of «الروح للروح دايماً بتحن» ٢٠١٧, by catalogue coordinates. */
+export const OPENING_TRACK = { albumNo: 28, no: 10 };
