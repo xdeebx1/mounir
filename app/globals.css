@@ -816,7 +816,27 @@ body:has(.dockstrip){padding-bottom:96px}
 /* a layer sits on the same stage; --r is its own travel in px across the whole
    scroll, and it is zero at the top of the page */
 .hero__stage .hl{position:absolute;will-change:transform;transform:translate3d(0,calc(var(--r,0) * var(--p) * 1px),0) scaleX(var(--flip,1))}
-.hero__stage .hl img{display:block;width:100%;height:100%;object-fit:fill}
+.hero__stage .hl picture,.hero__stage .hl img{display:block;width:100%;height:100%;object-fit:fill}
+
+/* the design's rects on the 1440x900 frame, and each layer's travel */
+.hl--sky{left:0;top:0;width:100%;height:100%;--r:0}
+.hl--houses{left:0;top:34.4444%;width:100%;height:109.8889%;--r:-12}
+.hl--palmL{left:0.6944%;top:37.7778%;width:25.9028%;height:62.2222%;--r:-22}
+.hl--palmR{left:73.4028%;top:37.7778%;width:25.9028%;height:62.2222%;--r:-22}
+.hl--king{left:29.1667%;top:16.8889%;width:41.6667%;height:83.1111%;--r:-34}
+.hl--wall{left:0;top:73.4444%;width:100%;height:26.5556%;--r:50}
+
+/* the phone set is cut to the window a phone shows, so its rects are that
+   window and its travel is gentler; the palms sit outside the window and are
+   not loaded at all */
+@media (max-width:899px){
+  .hl--sky,.hl--houses,.hl--king,.hl--wall{left:30.5556%;width:38.8889%}
+  .hl--sky{--r:0}
+  .hl--houses{--r:-6}
+  .hl--king{--r:-16}
+  .hl--wall{--r:24}
+  .hl--palmL,.hl--palmR{display:none}
+}
 
 /* the text block, the dates, the credit and the button fade out early, before
    the layers separate much */
