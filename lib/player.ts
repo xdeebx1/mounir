@@ -41,6 +41,9 @@ export function attach(el: HTMLAudioElement | null) {
   audio.addEventListener("loadedmetadata", () => emit({ duration: audio!.duration || 0 }));
   audio.addEventListener("ended", () => emit({ playing: false }));
   audio.addEventListener("error", () => emit({ failed: true, playing: false }));
+  // A late error from the previous source must not keep the new track marked
+  // broken: once the current source can play, the failure is over.
+  audio.addEventListener("canplay", () => emit({ failed: false }));
 }
 
 export function play(track: Track) {

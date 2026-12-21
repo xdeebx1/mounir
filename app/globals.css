@@ -565,3 +565,8 @@ body{padding-bottom:clamp(36px,4vw,60px)}
 /* a track with no recording: no control at all, just a quiet line */
 .trk-none{font-size:11.5px;color:var(--ink-3);justify-self:start;white-space:nowrap}
 .trk--off .trk-main b{font-weight:500}
+
+/* the portrait's own box was the faint rectangle across the headline: the
+   filter layer it created showed at its edge. No shadow, no layer — the hero
+   is dark enough to separate him from the water on its own. */
+.hero-portrait img{filter:none}
