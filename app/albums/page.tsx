@@ -17,7 +17,7 @@ export default async function AlbumsPage() {
   const manifest = await getManifest();
   const rows = singles(manifest.entries);
   return (
-    <Page>
+    <Page title="الألبومات">
       <AlbumsSec />
       <section className="sec albums-extra">
         <div className="wrap">

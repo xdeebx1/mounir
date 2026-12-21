@@ -10,7 +10,7 @@ export const metadata = pageMeta(
 
 export default function WordsPage() {
   return (
-    <Page>
+    <Page title="كلامه">
       <WordsSec />
     </Page>
   );

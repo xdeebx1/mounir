@@ -10,7 +10,7 @@ export const metadata = pageMeta(
 
 export default function StagePage() {
   return (
-    <Page>
+    <Page title="السينما">
       <StageSec />
     </Page>
   );

@@ -10,7 +10,7 @@ export const metadata = pageMeta(
 
 export default function RoadPage() {
   return (
-    <Page>
+    <Page title="المشوار">
       <RoadSec />
     </Page>
   );

@@ -675,3 +675,14 @@ body:has(.dockstrip){padding-bottom:104px}
    moves above it. Nothing else on the hero moves. */
 body:has(.dockstrip) .hero .pill{bottom:calc(clamp(24px,4vh,40px) + 78px)}
 body:has(.dockstrip) .hero .credit{bottom:calc(clamp(24px,4vh,40px) + 78px)}
+
+/* The faint-then-inked paragraph must be faint from the first paint, not after
+   hydration: the words are server-rendered inked, and this takes the ink off
+   before the page is shown, so there is no flash. */
+html[data-motion="on"] .life__type .w{color:rgb(27 21 17 / .17)}
+html[data-motion="on"] .life__type .w.on{color:var(--ink)}
+html[data-motion="on"] .life__type .w.hl{color:var(--nile-3)}
+html[data-motion="on"] .life__type .w.sun{color:var(--sun-deep)}
+
+/* one h1 per page, for the pages whose visible heading is an h2 */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}

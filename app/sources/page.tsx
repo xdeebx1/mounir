@@ -12,7 +12,7 @@ export const metadata = pageMeta(
 
 export default function SourcesPage() {
   return (
-    <Page>
+    <Page title="المصادر">
       <SourcesSec />
     </Page>
   );

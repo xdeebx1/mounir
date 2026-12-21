@@ -9,14 +9,20 @@ import SiteFooter from "@/components/SiteFooter";
 export default function Page({
   children,
   bare = false,
+  title,
 }: {
   children: React.ReactNode;
   bare?: boolean;
+  /** the page's one h1, when the section's own heading is an h2 */
+  title?: string;
 }) {
   return (
     <>
       <Nav />
-      <main className={bare ? "dz" : "dz pg"}>{children}</main>
+      <main className={bare ? "dz" : "dz pg"}>
+        {title ? <h1 className="sr-only">{title}</h1> : null}
+        {children}
+      </main>
       <PlayerDock />
       <SiteFooter />
       <Motion />

@@ -13,7 +13,7 @@ import { getState, play } from "./player";
 export async function playOpening(): Promise<boolean> {
   if (getState().track) return false;
   try {
-    const res = await fetch(AUDIO_MANIFEST_URL, { cache: "no-store" });
+    const res = await fetch(AUDIO_MANIFEST_URL, { next: { revalidate: 3600 } });
     if (!res.ok) return false;
     const manifest = parseManifest(await res.json());
     const opening = buildIndex(manifest.entries).find(

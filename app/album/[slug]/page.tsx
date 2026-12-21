@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import SiteFooter from "@/components/SiteFooter";
 import Nav from "@/components/Nav";
 import PlayerDock from "@/components/PlayerDock";
 import { getAlbum, allAlbumSlugs, countLine } from "@/lib/albums";
+import { getCatalogue } from "@/lib/catalogue";
 import { ar } from "@/lib/catalogue";
 import { getManifest } from "@/lib/audio";
 import { TrackRows } from "@/components/TrackRows";
@@ -12,33 +14,32 @@ export async function generateStaticParams() {
   return allAlbumSlugs().map((slug) => ({ slug }));
 }
 
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const album = getCatalogue(slug);
+  if (!album) return { title: "الألبوم مش موجود" };
+  const desc = `ألبوم ${album.title} ${album.year} لمحمد منير — ${album.tracks.length} أغنية.`;
+  return {
+    title: album.title,
+    description: desc,
+    alternates: { canonical: `/album/${album.slug}` },
+    openGraph: { type: "music.album", title: `${album.title} — ${album.year}`, description: desc, url: `/album/${album.slug}` },
+  };
+}
+
 export default async function AlbumPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const manifest = await getManifest();
   const album = getAlbum(slug, manifest.entries);
 
-  if (!album) {
-    return (
-      <main className="alp">
-        <div className="wrap">
-          <h1 className="alp-h1">الألبوم مش موجود</h1>
-          <p className="alp-lede">
-            مفيش ألبوم بالعنوان ده.{" "}
-            <Link href="/albums" className="alp-link">
-              رجوع للألبومات
-            </Link>
-          </p>
-        </div>
-      </main>
-    );
-  }
+  if (!album) notFound();
 
   const playable = album.tracks.filter((t) => t.hasFile).length;
 
   return (
     <>
       <Nav />
-      <main className="alp">
+      <main className="alp dz">
         <div className="wrap">
           <div className="alp-top">
             <Link href="/albums" className="alp-back">

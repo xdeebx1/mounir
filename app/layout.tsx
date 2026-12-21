@@ -53,6 +53,17 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ar" dir="rtl">
+      <head>
+        {/* Set before the first paint so the hero's start state and the
+            paragraph's faint words are there from the beginning, not applied
+            over an already-painted page after hydration. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.dataset.motion='on'}}catch(e){}",
+          }}
+        />
+      </head>
       <body>
         <Player />
         {children}

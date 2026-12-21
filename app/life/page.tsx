@@ -10,7 +10,7 @@ export const metadata = pageMeta(
 
 export default function LifePage() {
   return (
-    <Page>
+    <Page title="الحكاية">
       <LifeSec />
     </Page>
   );
