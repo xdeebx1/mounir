@@ -1,0 +1,125 @@
+import Link from "next/link";
+import SiteFooter from "@/components/SiteFooter";
+import PlayerDock from "@/components/PlayerDock";
+import { getAlbum, allAlbumSlugs, countLine } from "@/lib/albums";
+import { ar } from "@/lib/catalogue";
+import { getManifest } from "@/lib/audio";
+import { TrackRows } from "@/components/TrackRows";
+import AlbumPlay from "@/components/AlbumPlay";
+
+export async function generateStaticParams() {
+  return allAlbumSlugs().map((slug) => ({ slug }));
+}
+
+export default async function AlbumPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const manifest = await getManifest();
+  const album = getAlbum(slug, manifest.songs);
+
+  if (!album) {
+    return (
+      <main className="alp">
+        <div className="wrap">
+          <h1 className="alp-h1">الألبوم مش موجود</h1>
+          <p className="alp-lede">
+            مفيش ألبوم بالعنوان ده.{" "}
+            <Link href="/#albums" className="alp-link">
+              رجوع للألبومات
+            </Link>
+          </p>
+        </div>
+      </main>
+    );
+  }
+
+  const playable = album.tracks.filter((t) => t.hasFile).length;
+
+  return (
+    <>
+      <main className="alp">
+        <div className="wrap">
+          <div className="alp-top">
+            <Link href="/#albums" className="alp-back">
+              <span aria-hidden>›</span> كل الألبومات
+            </Link>
+          </div>
+
+          <div className="alp-head">
+            <div className="alp-cover">
+              {album.img ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img src={album.img} alt={`غلاف ألبوم ${album.title} — ${album.year}`} />
+              ) : (
+                <div className="alp-typo">
+                  <span className="badge">{album.designed ? "غلاف تصميمي" : "من غير غلاف"}</span>
+                  <span className="name">{album.title}</span>
+                  <span className="yr">{album.year}</span>
+                </div>
+              )}
+            </div>
+
+            <div className="alp-text">
+              <span className="eyebrow">
+                <i />
+                <i />
+                <i />
+                الألبوم
+              </span>
+              <h1 className="alp-h1">{album.title}</h1>
+              <span className="alp-dia" aria-hidden>
+                ◆ ◆
+              </span>
+              <div className="alp-meta">
+                <b>{album.year}</b>
+                {album.meta ? (
+                  <>
+                    <em aria-hidden>·</em>
+                    {album.meta}
+                  </>
+                ) : null}
+              </div>
+              {album.lede ? <p className="alp-lede">{album.lede}</p> : null}
+
+              <div className="alp-actions">
+                <AlbumPlay album={album} />
+                <a className="pill ghost" href="#tracks">
+                  الأغاني المتاحة
+                </a>
+              </div>
+
+              <div className="alp-facts">
+                <div>
+                  <span>السنة</span>
+                  <b>{album.year}</b>
+                </div>
+                <div>
+                  <span>عدد الأغاني</span>
+                  <b>{ar(album.tracks.length)}</b>
+                </div>
+                <div>
+                  <span>متاح للسماع</span>
+                  <b>
+                    {ar(playable)} من {ar(album.tracks.length)}
+                  </b>
+                </div>
+                <div>
+                  <span>قائمة الأغاني</span>
+                  <b>{album.complete ? "موثقة من الألبوم" : "بيانات ناقصة"}</b>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="alp-trkhead" id="tracks">
+            <h2>الأغاني</h2>
+            <span>{countLine(album)}</span>
+          </div>
+
+          <TrackRows album={album} />
+        </div>
+      </main>
+      <PlayerDock />
+      <SiteFooter />
+    </>
+  );
+}
