@@ -650,6 +650,7 @@ body{padding-bottom:clamp(36px,4vw,60px)}
 
 /* watermark keeps its text width */
 .dz .ghost{width:max-content}
+.dz .stage .ghost{top:-.24em;left:-.06em;right:auto;bottom:auto;color:#fff;opacity:.045}
 
 .life__emblem{display:grid;place-items:center;gap:18px;margin:clamp(48px,6vw,96px) 0}
 .life__emblem img{width:clamp(230px,26vw,350px);height:auto;display:block;border-radius:14px}
