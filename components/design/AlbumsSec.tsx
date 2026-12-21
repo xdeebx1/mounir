@@ -29,12 +29,12 @@ export default function AlbumsSec() {
 
       <div className="sleeves">
         <a className="design" href="#albums"><span className="badge">غلاف تصميمي</span><b>علموني عنيكي</b><i>١٩٧٧</i></a>
-        <a className="design" href="#albums"><span className="badge">غلاف تصميمي</span><b>بنتولد</b><i>١٩٨٠</i></a>
+        <a className="design" href="#albums"><span className="badge">غلاف تصميمي</span><b>بنتولد</b><i>١٩٧٨</i></a>
         <a className="real" href="#albums"><img src="/img/covers/اتكلمي.jpg" alt="غلاف ألبوم إتكلمي ١٩٨٣" /><b>إتكلمي</b><i>١٩٨٣</i></a>
         <a className="real" href="#albums"><img src="/img/covers/برئ.jpg" alt="غلاف ألبوم بريء ١٩٨٦" /><b>بريء</b><i>١٩٨٦</i></a>
         <a className="real" href="#albums"><img src="/img/covers/وسط_الدايرة.jpg" alt="غلاف ألبوم وسط الدايرة ١٩٨٧" /><b>وسط الدايرة</b><i>١٩٨٧</i></a>
         <a className="real" href="#albums"><img src="/img/covers/شوكولاتة.jpg" alt="غلاف ألبوم شيكولاتة ١٩٨٩" /><b>شيكولاتة</b><i>١٩٨٩</i></a>
-        <a className="design" href="#albums"><span className="badge">غلاف تصميمي</span><b>أسامينا</b><i>١٩٩١</i></a>
+        <a className="design" href="#albums"><span className="badge">غلاف تصميمي</span><b>أسامينا</b><i>١٩٩١ — مجمّع</i></a>
         <a className="real" href="#albums"><img src="/img/covers/الطول.jpg" alt="غلاف ألبوم الطول واللون والحرية ١٩٩٢" /><b>الطول واللون والحرية</b><i>١٩٩٢</i></a>
         <a className="real" href="#albums"><img src="/img/covers/افتح_قلبك.jpg" alt="غلاف ألبوم إفتح قلبك ١٩٩٤" /><b>إفتح قلبك</b><i>١٩٩٤</i></a>
         <a className="design" href="#albums"><span className="badge">غلاف تصميمي</span><b>الفرحة</b><i>١٩٩٩</i></a>
