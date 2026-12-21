@@ -7,7 +7,7 @@ export default function Hero() {
     <section className="hero" id="top" data-hero>
       <div className="hero-bg" aria-hidden />
       <div className="hero-veil" aria-hidden />
-      <div className="hero-word" aria-hidden>{HERO.word}</div>
+      <div className="hero-word" aria-hidden><span>{HERO.word}</span></div>
       <div className="hero-portrait" aria-hidden>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/img/mounir-cut.png" alt="" />
