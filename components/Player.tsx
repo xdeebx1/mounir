@@ -15,9 +15,11 @@ export default function Player({ dock = false }: { dock?: boolean }) {
   const ref = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    attach(ref.current);
+    // Only the hidden host owns the <audio>; the dock would otherwise attach
+    // null and detach the element it is supposed to be driving.
+    if (!dock) attach(ref.current);
     return subscribe(setS);
-  }, []);
+  }, [dock]);
 
   // The opening song «اللي غايب» starts on the first scroll or tap, never on
   // load — browsers block audio until the page has been interacted with. Its
