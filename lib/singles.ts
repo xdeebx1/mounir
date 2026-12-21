@@ -24,7 +24,37 @@ const COVERS: Record<string, string> = {
   "يسألوا عنك": "/img/singles/yesaalo-3ank.jpg",
   "حراس الحياة / فلسطيني (مع فنانين)": "/img/singles/harres-el-hayah.jpg",
   "الذوق العالي": "/img/singles/el-zoua-el-aaly.jpg",
+  "رمضاننا معاك": "/img/singles/ramadanna.jpg",
+  "في حته لوحدي": "/img/singles/fi-hetta-lwahdi.jpg",
+  "تِعب (تتر حد أقصى)": "/img/singles/taab.jpg",
+  "Bet3ally (بتعلي)": "/img/singles/bet3ally.jpg",
+  "Makani (feat. Mohamed Mounir)": "/img/singles/makani.jpg",
+  "Kalam Forsan (feat. Mohamed Mounir)": "/img/singles/kalam-forsan.jpg",
+  "Ben El Benen": "/img/singles/ben-el-benen.jpg",
+  "Ana Allazy": "/img/singles/ana-allazy.jpg",
+  "Malamehna": "/img/singles/malamehna.jpg",
+  "ضيّ (من فيلم سيرة أهل الضيّ)": "/img/singles/daye.jpg",
 };
+
+/**
+ * The size each cover actually exists at. None of these are presented as a
+ * master: 1400 is Apple's ceiling for «في حته لوحدي», and the two 720s are
+ * smaller than a print asset. The thumbs shipped here are 240px squares.
+ */
+const SOURCE_DIM: Record<string, string> = {
+  "في حته لوحدي": "1400×1400",
+  "ضيّ (من فيلم سيرة أهل الضيّ)": "720×720",
+};
+
+/** Rows that are not Mounir's own single, or not single artwork at all. */
+const NOTES: Record<string, string> = {
+  "Makani (feat. Mohamed Mounir)": "منفردة FIFA Sound وRedOne لكأس العرب ٢٠٢٥ — منير ضيف عليها",
+  "Kalam Forsan (feat. Mohamed Mounir)": "منفردة Wegz بمشاركة منير",
+  "ضيّ (من فيلم سيرة أهل الضيّ)": "من كادر الفيلم — مفيش إصدار منفرد للأغنية",
+};
+
+/** Landscape frames that must not be cropped to the square box. */
+const FIT = new Set(["رمضاننا معاك"]);
 
 /** Documented singles with no recording at all. */
 const SILENT = ["سيكر", "يسألوا عنك", "الذوق العالي"];
@@ -34,6 +64,8 @@ export type Single = {
   year: string;
   src?: string;
   cover?: string;
+  fit?: boolean;
+  sourceDim?: string;
   note?: string;
   plays: boolean;
 };
@@ -51,7 +83,9 @@ export function singles(entries: ManifestEntry[]): Single[] {
         year: "٢٠٢٥ — ٢٠٢٦",
         src: e.url,
         cover: COVERS[title],
-        note: title === EVENT ? EVENT_NOTE : undefined,
+        fit: FIT.has(title),
+        sourceDim: SOURCE_DIM[title],
+        note: title === EVENT ? EVENT_NOTE : NOTES[title],
         plays: Boolean(e.url),
       };
     });

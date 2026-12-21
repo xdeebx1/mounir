@@ -14,15 +14,20 @@ export default function Hero() {
       </div>
 
       <div className="hero-inner">
-        <div className="hero-kicker">{HERO.kicker}</div>
-        <h1>
-          {HERO.title[0]}
-          <br />
-          {HERO.title[1]}
-        </h1>
-        <div className="hero-dates">{HERO.dates}</div>
-        <div className="hero-sub">{HERO.place}</div>
+        <div className="hero-head">
+          <div className="hero-kicker">{HERO.kicker}</div>
+          <h1>
+            {HERO.title[0]}
+            <br />
+            {HERO.title[1]}
+          </h1>
+        </div>
+        <div className="hero-meta">
+          <div className="hero-dates">{HERO.dates}</div>
+          <div className="hero-sub">{HERO.place}</div>
+        </div>
 
+      </div>
         <div className="hero-bottom">
           <div className="hero-tag">{HERO.tag}</div>
           <button
@@ -39,7 +44,6 @@ export default function Hero() {
             {HERO.cta}
           </button>
         </div>
-      </div>
     </section>
   );
 }

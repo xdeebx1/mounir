@@ -14,7 +14,7 @@ export default function SinglesList({ rows }: { rows: Single[] }) {
         const on = current === id;
         return (
           <div key={r.title} className={`trk${r.plays ? "" : " trk--off"}${on ? " trk--on" : ""}`}>
-            <span className={`trk-cover${r.cover ? "" : " trk-cover--none"}`}>
+            <span className={`trk-cover${r.cover ? "" : " trk-cover--none"}${r.fit ? " trk-cover--fit" : ""}`}>
               {r.cover ? <img src={r.cover} alt="" width={240} height={240} loading="lazy" /> : null}
             </span>
             <span className="trk-main">
