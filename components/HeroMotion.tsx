@@ -18,6 +18,12 @@ export default function HeroMotion() {
       const h = window.innerHeight || 1;
       const p = Math.min(1, Math.max(0, window.scrollY / h));
       art.style.setProperty("--p", p.toFixed(4));
+      // Bakar's card: over the first 0.62 of the pinned screen the stage clips
+      // into a rounded card and the picture zooms inside it. Both are zero at
+      // the top, so the frame at rest is the approved picture, untouched.
+      const card = Math.min(1, p / 0.62);
+      art.style.setProperty("--card", (card * 22).toFixed(2));
+      art.style.setProperty("--zoom", (card * 0.12).toFixed(4));
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(run);

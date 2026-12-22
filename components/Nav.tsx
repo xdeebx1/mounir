@@ -16,13 +16,20 @@ export default function Nav() {
   const pathname = usePathname() || "/";
   const home = pathname === "/";
   const [past, setPast] = useState(false);
+  const [down, setDown] = useState(false);
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement | null>(null);
   const panel = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (!home) return;
-    const onScroll = () => setPast(window.scrollY > window.innerHeight * 0.72);
+    // Bakar's nav: off the top of the screen at rest, down as soon as the page
+    // moves, and solid from the first pixel of scroll so its links never sit
+    // white on the cream beside the card
+    const onScroll = () => {
+      setPast(window.scrollY > window.innerHeight * 0.72);
+      setDown(window.scrollY > 6);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -61,7 +68,7 @@ export default function Nav() {
     };
   }, [open]);
 
-  const solid = !home || past;
+  const solid = !home || down || past;
   const isOn = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   const link = (n: (typeof NAV_LINKS)[number]) => (
@@ -72,7 +79,9 @@ export default function Nav() {
 
   return (
     <>
-      <header className={`nb dz${solid ? " nb--solid" : ""}`}>
+      <header
+        className={`nb dz${home ? " nb--home" : ""}${down ? " nb--down" : ""}${solid ? " nb--solid" : ""}`}
+      >
         <div className="nb__in">
           <nav className="nb__side" aria-label="الأقسام">
             {NAV_LINKS.filter((l) => l.side === "start").map(link)}
