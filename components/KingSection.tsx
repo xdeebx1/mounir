@@ -9,7 +9,7 @@ import { ALBUMS as CATALOGUE } from "@/lib/catalogue";
    الحكاية page carries, and every cover comes from the catalogue. */
 const SHOTS = [
   { src: "/img/villa-farewell.png", alt: "محمد منير على النيل في أسوان" },
-  { src: "/img/villa-quiet.png", alt: "محمد منير عند الغروب على ضفة النيل" },
+  { src: "/img/villa-aswan.jpg", alt: "بيته على ضفة النيل في أسوان" },
 ];
 
 export default function KingSection() {
