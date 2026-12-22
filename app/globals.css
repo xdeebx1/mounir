@@ -885,6 +885,8 @@ body:has(.dockstrip){padding-bottom:96px}
 @keyframes heroSettle{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
 
 @media (prefers-reduced-motion: reduce){
+  /* with motion off the nav does not hide: it is where it always was */
+  .dz .nb.nb--home,.dz.nb.nb--home{transform:none;transition:none}
   .hero__pin{height:auto}
   .hero#top{position:relative;height:100svh}
   .hero__photo,.hl,.dz .hero__foot,.dz .hero>.pill,.dz .hero>.credit{animation:none!important;opacity:1!important;translate:0 0;scale:1;transform:none}
