@@ -9,7 +9,7 @@ import { ALBUMS as CATALOGUE } from "@/lib/catalogue";
    الحكاية page carries, and every cover comes from the catalogue. */
 const SHOTS = [
   { src: "/img/villa-farewell.png", alt: "محمد منير على النيل في أسوان" },
-  { src: "/img/villa-quiet.png", alt: "محمد منير في هدوء عند الغروب" },
+  { src: "/img/villa-quiet.png", alt: "محمد منير عند الغروب على ضفة النيل" },
 ];
 
 export default function KingSection() {
@@ -26,31 +26,34 @@ export default function KingSection() {
           <div className="rule" />
         </div>
 
-        <div className="king__grid">
-          <div className="king__bio">
-            <p>{LIFE.figureText}</p>
-            <dl className="king__facts">
-              {LIFE.facts.map((f) => (
-                <div key={f.k}>
-                  <dt>{f.k}</dt>
-                  <dd>{f.v}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          <div className="king__shots">
-            {SHOTS.map((s) => (
-              <figure className="king__shot" key={s.src}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={s.src} alt={s.alt} loading="lazy" />
-              </figure>
+        <div className="king__lead">
+          <p className="king__bio">{LIFE.figureText}</p>
+          <dl className="king__facts">
+            {LIFE.facts.map((f) => (
+              <div key={f.k}>
+                <dt>{f.k}</dt>
+                <dd>{f.v}</dd>
+              </div>
             ))}
-          </div>
+          </dl>
+        </div>
+
+        <div className="king__shots">
+          {SHOTS.map((s) => (
+            <figure className="king__shot" key={s.src}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={s.src} alt={s.alt} loading="lazy" />
+            </figure>
+          ))}
         </div>
 
         <div className="king__works">
-          <span className="eyebrow">من أعماله</span>
+          <div className="king__works__head">
+            <span className="eyebrow">من أعماله</span>
+            <Link className="king__more" href="/albums">
+              كل الأعمال
+            </Link>
+          </div>
           <div className="king__covers">
             {covers.map((a) => (
               <Link className="king__cover" href={`/album/${a.slug}`} key={a.slug}>
