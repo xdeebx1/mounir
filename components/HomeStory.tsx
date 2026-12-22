@@ -49,6 +49,18 @@ export default function HomeStory() {
           })}
         </div>
 
+        {/* The films, all of them on the home page in one band: the
+            black-and-white one, the colour one, then the ON tribute. Each is
+            contained at its own 848 and starts only on a click. */}
+        <div className="home__films">
+          <span className="eyebrow">الفيلم</span>
+          <div className="home__films__grid">
+            {FILMS.map((f) => (
+              <FilmBlock key={f.slug} film={f} />
+            ))}
+          </div>
+        </div>
+
         <p className="home__note">{HOME_STORY.note}</p>
       </div>
     </section>
