@@ -68,7 +68,9 @@ export default function OpeningPlay({ label, track }: { label: string; track: Tr
     // It is playing (or he chose a song): the opening song needs no more help.
     const off = subscribe((s) => {
       if (s.track && !s.track.ambient) stopListening();
-      else if (s.track?.id === ambient.id && s.playing) stopListening();
+      // elapsed > 0 means sound is really coming out: play() reports itself
+      // started before the browser has agreed.
+      else if (s.track?.id === ambient.id && s.playing && s.elapsed > 0) stopListening();
     });
     return () => {
       armed = false;
