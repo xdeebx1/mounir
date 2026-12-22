@@ -26,41 +26,47 @@ export default function OpeningPlay({ label, track }: { label: string; track: Tr
     if (!track) return;
     const ambient: Track = { ...track, ambient: true };
     let armed = true;
+    const SCROLL = ["scroll", "wheel"] as const;
+    const GESTURE = ["pointerdown", "touchstart", "keydown"] as const;
     const stopListening = () => {
+      if (!armed) return;
       armed = false;
       SCROLL.forEach((e) => window.removeEventListener(e, start));
       GESTURE.forEach((e) => window.removeEventListener(e, gesture));
     };
+    // The scroll itself: a phone's scroll begins with a touch, which is the
+    // gesture the browser wants, so there the song is already playing by the
+    // time the page moves. A desktop wheel grants nothing, so this attempt can
+    // be refused; the listeners stay armed and the first real gesture below
+    // starts it. Nothing has to be aimed at the pill.
     const start = () => {
       if (!armed) return;
+      const s = getState();
       // If he has already picked something, the opening song stays out of the
       // way: only one thing plays at a time, and his choice wins.
-      if (getState().track) return stopListening();
+      if (s.track && !s.track.ambient) return stopListening();
+      if (s.track) return; // an attempt is already in flight
       play(ambient);
     };
+    // A real gesture: the permission a refused scroll did not have.
     const gesture = () => {
       if (!armed) return;
       const s = getState();
       if (s.track && !s.track.ambient) return stopListening();
       if (s.track) {
-        // the scroll was refused: this gesture is the permission it wanted
-        toggle();
-        return stopListening();
+        if (!s.playing) toggle();
+        return;
       }
       play(ambient);
-      stopListening();
     };
-    const SCROLL = ["scroll", "wheel"] as const;
-    const GESTURE = ["pointerdown", "touchstart", "keydown"] as const;
-    SCROLL.forEach((e) => window.addEventListener(e, start, { passive: true, once: true }));
-    GESTURE.forEach((e) => window.addEventListener(e, gesture, { passive: true, once: true }));
-    // He may have scrolled before this script was alive. Try at once: a browser
-    // that allows it starts the song here, and one that refuses falls through
-    // to the first gesture above instead of waiting for a second scroll.
+    SCROLL.forEach((e) => window.addEventListener(e, start, { passive: true }));
+    GESTURE.forEach((e) => window.addEventListener(e, gesture, { passive: true }));
+    // He may have scrolled before this script was alive: try at once.
     if (window.scrollY > 0) start();
-    // Choosing a song disarms the opening song for good.
+    // It is playing (or he chose a song): the opening song needs no more help.
     const off = subscribe((s) => {
       if (s.track && !s.track.ambient) stopListening();
+      else if (s.track?.id === ambient.id && s.playing) stopListening();
     });
     return () => {
       armed = false;
