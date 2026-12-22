@@ -812,57 +812,99 @@ body:has(.dockstrip){padding-bottom:96px}
 .themes__list{grid-template-columns:1fr !important}
 
 
-/* ---- the hero: the approved picture, one frame --------------------------- */
-/* The artwork is a single picture now: the composition he approved, delivered
-   at five widths and downscaled - 1440x900 at the top, then 1024, 768, 480 and
-   the 390x244 phone band. All five are the same 16:10 frame, so the band keeps
-   its own shape at every width: full width and uncropped on the desktop, and a
-   390x244 band on the phone with the section's text directly under it. Nothing
-   is stretched, cropped or re-composed; the browser picks the width. */
-.hero__pin{position:relative;height:auto}
+/* ---- the hero: the approved picture on a pinned stage -------------------- */
+/* The Bakar stage: the hero holds for one screen of scroll and then releases
+   into the section below. The picture is the approved frame; any layer that
+   sits on it moves at its own rate against the scroll, and every rate is zero
+   at the top of the page, so the hero at rest is the approved picture exactly:
+   same sizes, same positions, same light. */
+.hero__pin{position:relative;height:210svh}
 /* the design's own .dz .hero sets min-height:100svh and loads after this file,
-   so the band has to outrank it: the hero is exactly as tall as the picture, so
-   there is no empty space above or below it */
-.hero#top{position:relative;top:auto;height:auto;min-height:0}
-.hero__art{position:relative;width:100%;z-index:0;pointer-events:none;overflow:hidden;--p:0}
-.hero__photo{display:block;width:100%;height:auto;scale:calc(1 + .02 * var(--p));animation:heroRise 1.15s cubic-bezier(.22,1,.36,1) both}
+   so the stage has to outrank it */
+.hero#top{position:sticky;top:0;height:100svh;min-height:0;--p:0;background:var(--paper)}
+.hero__art{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden}
+.hero__stage{position:absolute;left:50%;top:50%;translate:-50% -50%;width:max(100%,calc(100svh * 1440 / 900));aspect-ratio:1440/900;overflow:hidden;animation:stageRise 1.15s cubic-bezier(.22,1,.36,1) both}
 
-/* the desktop keeps the design's own arrangement: the text block, the play
-   button and the credit sit over the picture, at the foot of the band. On the
-   phone they start under the band instead, which is what he asked for. */
-@media (min-width:901px){
-  .hero#top .hero__foot{position:absolute;left:0;right:0;bottom:0;z-index:4}
+/* a layer sits on the same stage; --r is its own travel in px across the whole
+   scroll, and it is zero at the top of the page */
+.hero__stage .hl{position:absolute;will-change:transform;transform:translate3d(0,calc(var(--r,0) * var(--p) * 1px),0) scaleX(var(--flip,1))}
+.hero__stage .hl picture,.hero__stage .hl img{display:block;width:100%;height:100%;object-fit:fill}
+
+/* the card: as the page starts moving the stage clips into a rounded card with
+   a margin at the sides, and the picture zooms inside it, so the crop tightens
+   on him while the card forms. --card and --zoom are zero at the top of the
+   page, so at rest this is the approved frame to the pixel. */
+.hero__art{clip-path:inset(calc(var(--card,0) * 1px) round calc(var(--card,0) * 2px))}
+.hero__stage{scale:calc(1 + var(--zoom,0))}
+
+/* the nav comes down as the hero starts moving, the way Bakar's does: it is off
+   the top of the screen at rest and lands with the card */
+.dz .nb.nb--home,.dz.nb.nb--home{transform:translateY(-100%);transition:transform .45s cubic-bezier(.22,1,.36,1),background .35s,color .35s,box-shadow .35s}
+.dz .nb.nb--home.nb--down,.dz.nb.nb--home.nb--down{transform:translateY(0)}
+
+/* the design's rects on the 1440x900 frame, and each layer's travel */
+.hl--sky{left:0;top:0;width:100%;height:100%;--r:0}
+.hl--houses{left:0;top:34.4444%;width:100%;height:109.8889%;--r:-12}
+.hl--palmL{left:0.6944%;top:37.7778%;width:25.9028%;height:62.2222%;--r:-22}
+.hl--palmR{left:73.4028%;top:37.7778%;width:25.9028%;height:62.2222%;--r:-22}
+.hl--king{left:29.1667%;top:16.8889%;width:41.6667%;height:83.1111%;--r:-34}
+.hl--wall{left:0;top:73.4444%;width:100%;height:26.5556%;--r:50}
+
+/* the phone set is cut to the window a phone shows, so its rects are that
+   window and its travel is gentler; the palms sit outside the window and are
+   not loaded at all */
+@media (max-width:899px){
+  .hl--sky,.hl--houses,.hl--king,.hl--wall{left:30.5556%;width:38.8889%}
+  .hl--sky{--r:0}
+  .hl--houses{--r:-6}
+  .hl--king{--r:-16}
+  .hl--wall{--r:24}
+  .hl--palmL,.hl--palmR{display:none}
 }
 
-/* legibility: the picture's wall is bright under the text block, so the band
-   carries a soft shadow at its foot. Nothing of the picture is covered above
-   the text. */
+/* the text block, the dates, the credit and the button fade out early, before
+   the layers separate much, and they fade with the scroll rather than on the
+   site's slow entrance transition: on Bakar's card there is no text on the
+   picture, so none may linger there */
+.dz .hero__foot,.dz .hero>.pill,.dz .hero>.credit{opacity:calc(1 - min(1,var(--p) * 2.8))}
+.hero#top .hero__foot,.hero#top>.pill,.hero#top>.credit{transition:opacity .18s linear}
+
+/* the text block, the play button and the credit sit over the picture at the
+   foot of the stage, on both widths, the way the design has them */
+.hero#top .hero__foot{position:absolute;left:0;right:0;bottom:0;z-index:4}
+
+/* legibility: the picture's wall is bright under the text block, so the stage
+   carries a soft shadow at its foot */
 .hero__art::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(to top,rgb(6 28 39 / .70) 0%,rgb(6 28 39 / .34) 24%,rgb(6 28 39 / 0) 46%)}
 
-/* the phone: the hero fills the screen, as he asked. The same picture covers
-   it, centred on him, so the crown and his hands stay in frame and the wall
-   closes the bottom of the screen; the text block goes back over the picture,
-   at the foot, with a deeper shadow because the text is bigger there. */
+/* the phone: the picture covers the stage, centred on him, so the crown and his
+   hands stay in frame and the wall closes the bottom of the screen; the text is
+   bigger there, so the shadow runs deeper */
 @media (max-width:900px){
-  .hero#top{height:100svh;min-height:100svh}
-  .hero__art{position:absolute;inset:0;width:100%;height:100%}
-  .hero__photo{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-  .hero#top .hero__foot{position:absolute;left:0;right:0;bottom:0;z-index:4}
   .hero__art::after{background:linear-gradient(to top,rgb(6 28 39 / .82) 0%,rgb(6 28 39 / .55) 34%,rgb(6 28 39 / 0) 62%)}
+  /* the same card on a phone, with a margin that reads the same at 390 as 22px
+     reads at 1440 */
+  .hero__art{clip-path:inset(calc(var(--card,0) * .55px) round calc(var(--card,0) * 1.1px))}
 }
 
 /* the opening: the picture rises into place and the site's own text block
-   settles under it, in the order it always did */
+   settles under it, in the order it always did. The fill is backwards, not
+   both, so once the opening is done the scroll fade owns the opacity. */
 @keyframes heroRise{from{opacity:0;translate:0 4%}to{opacity:1;translate:0 0}}
-.dz .hero__foot{animation:heroSettle .9s cubic-bezier(.22,1,.36,1) .85s both}
-.dz .hero>.pill{animation:heroSettle .9s cubic-bezier(.22,1,.36,1) 1s both}
-.dz .hero>.credit{animation:heroFade .9s ease-out 1.1s both}
+@keyframes stageRise{from{opacity:0;translate:-50% calc(-50% + 3%)}to{opacity:1;translate:-50% -50%}}
+.dz .hero__foot{animation:heroSettle .9s cubic-bezier(.22,1,.36,1) .85s backwards}
+.dz .hero>.pill{animation:heroSettle .9s cubic-bezier(.22,1,.36,1) 1s backwards}
+.dz .hero>.credit{animation:heroFade .9s ease-out 1.1s backwards}
 @keyframes heroFade{from{opacity:0}to{opacity:1}}
 @keyframes heroSettle{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
 
 @media (prefers-reduced-motion: reduce){
-  .hero__photo,.dz .hero__foot,.dz .hero>.pill,.dz .hero>.credit{animation:none!important;opacity:1;translate:0 0;scale:1}
+  /* with motion off the nav does not hide: it is where it always was */
+  .dz .nb.nb--home,.dz.nb.nb--home{transform:none;transition:none}
+  .hero__pin{height:auto}
+  .hero#top{position:relative;height:100svh}
+  .hero__photo,.hl,.dz .hero__foot,.dz .hero>.pill,.dz .hero>.credit{animation:none!important;opacity:1!important;translate:0 0;scale:1;transform:none}
 }
 /* ---- the film ---------------------------------------------------------- */
 /* The design's player: an 848-wide frame with a gold play on the poster and one
