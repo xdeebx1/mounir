@@ -42,10 +42,22 @@ const num = (v: unknown): number | undefined => {
 const str = (v: unknown): string | undefined =>
   typeof v === "string" && v.trim() ? v.trim() : undefined;
 
-/** Absolute URL wins; a bare path is resolved against the audio base. */
+/** A manifest entry that points into the media repo, on any ref or host. */
+const MEDIA_URL =
+  /^https?:\/\/(?:cdn\.jsdelivr\.net\/gh\/xdeebx1\/mounir-media@[^/]+|raw\.githubusercontent\.com\/xdeebx1\/mounir-media\/[^/]+)\//i;
+
+/**
+ * Every song resolves against the audio base, whatever ref the manifest was
+ * generated against. The manifest's own URLs say `@main`, and main no longer
+ * holds the files; the path is the part that matters, so it is kept and the
+ * ref is the one in config.
+ */
 export function resolveUrl(raw: string): string {
+  const base = AUDIO_BASE_URL.replace(/\/$/, "");
+  const hit = raw.match(MEDIA_URL);
+  if (hit) return `${base}/${raw.slice(hit[0].length)}`;
   if (/^https?:\/\//i.test(raw)) return raw;
-  return `${AUDIO_BASE_URL.replace(/\/$/, "")}/${raw.replace(/^\//, "")}`;
+  return `${base}/${raw.replace(/^\//, "")}`;
 }
 
 function normalise(row: Record<string, unknown>): ManifestEntry | null {
