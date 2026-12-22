@@ -792,7 +792,10 @@ body:has(.dockstrip){padding-bottom:96px}
 /* the hand, in the passage that describes it: the same frame the page gives its
    other pictures, at the width of the story column, following the RTL flow */
 .home__fig{margin:clamp(20px,2.8vw,36px) 0 clamp(26px,3.6vw,54px);max-width:min(100%,720px);border-radius:26px;overflow:hidden;position:relative;background:var(--nile-1)}
-.home__fig img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.home__fig img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+/* the frame is 4:3 so the picture and its caption sit inside one screen; the
+   photograph is portrait, and its own ground is the frame's ground, so holding
+   it in the middle of the wider frame leaves no visible letterbox */
 .home__fig figcaption{position:absolute;bottom:14px;right:14px;display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:rgb(6 28 39 / .62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--sand);font-size:11.5px;letter-spacing:.04em}
 .home__fig figcaption:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sun)}
 /* the beat carries on under the picture, so it must not open a second passage */
