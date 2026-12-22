@@ -789,6 +789,18 @@ body:has(.dockstrip){padding-bottom:96px}
 .home__beat:last-of-type{margin-bottom:0}
 .home__beat:before{content:"";display:block;width:38px;height:2px;background:var(--sun);margin-bottom:clamp(12px,1.4vw,18px);border-radius:2px}
 .home__note{margin-top:clamp(22px,3vw,36px);font-size:12.5px;color:var(--ink-3)}
+/* the hand, in the passage that describes it: the same frame the page gives its
+   other pictures, at the width of the story column, following the RTL flow */
+.home__fig{margin:clamp(20px,2.8vw,36px) 0 clamp(26px,3.6vw,54px);max-width:min(100%,720px);border-radius:26px;overflow:hidden;position:relative;background:var(--nile-0)}
+.home__fig img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+/* the frame is 4:3 so the picture and its caption sit inside one screen; the
+   photograph is portrait, and its own ground is the frame's ground, so holding
+   it in the middle of the wider frame leaves no visible letterbox */
+.home__fig figcaption{position:absolute;bottom:14px;right:14px;display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:rgb(6 28 39 / .62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--sand);font-size:11.5px;letter-spacing:.04em}
+.home__fig figcaption:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sun)}
+/* the beat carries on under the picture, so it must not open a second passage */
+.home__beat--cont{margin-top:0}
+.home__beat--cont:before{display:none}
 @media (max-width:640px){ .home__beat{font-size:clamp(21px,6.2vw,30px);max-width:none} }
 
 /* تترات: themes as their own group inside the songs area */
