@@ -806,7 +806,7 @@ body:has(.dockstrip){padding-bottom:96px}
    sits on it moves at its own rate against the scroll, and every rate is zero
    at the top of the page, so the hero at rest is the approved picture exactly:
    same sizes, same positions, same light. */
-.hero__pin{position:relative;height:200svh}
+.hero__pin{position:relative;height:210svh}
 /* the design's own .dz .hero sets min-height:100svh and loads after this file,
    so the stage has to outrank it */
 .hero#top{position:sticky;top:0;height:100svh;min-height:0;--p:0;background:var(--paper)}
