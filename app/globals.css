@@ -809,7 +809,7 @@ body:has(.dockstrip){padding-bottom:96px}
 .hero__pin{position:relative;height:200svh}
 /* the design's own .dz .hero sets min-height:100svh and loads after this file,
    so the stage has to outrank it */
-.hero#top{position:sticky;top:0;height:100svh;min-height:0;--p:0}
+.hero#top{position:sticky;top:0;height:100svh;min-height:0;--p:0;background:var(--paper)}
 .hero__art{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden}
 .hero__stage{position:absolute;left:50%;top:50%;translate:-50% -50%;width:max(100%,calc(100svh * 1440 / 900));aspect-ratio:1440/900;overflow:hidden;animation:stageRise 1.15s cubic-bezier(.22,1,.36,1) both}
 
@@ -822,12 +822,12 @@ body:has(.dockstrip){padding-bottom:96px}
    a margin at the sides, and the picture zooms inside it, so the crop tightens
    on him while the card forms. --card and --zoom are zero at the top of the
    page, so at rest this is the approved frame to the pixel. */
-.hero__art{translate:0 calc(var(--up,0) * -1px);clip-path:inset(0 calc(var(--card,0) * 1px) 0 calc(var(--card,0) * 1px) round calc(var(--card,0) * 1.4px))}
+.hero__art{clip-path:inset(calc(var(--card,0) * 1px) round calc(var(--card,0) * 2px))}
 .hero__stage{scale:calc(1 + var(--zoom,0))}
 
 /* the nav comes down as the hero starts moving, the way Bakar's does: it is off
    the top of the screen at rest and lands with the card */
-.dz .nb.nb--home,.dz.nb.nb--home{transform:translateY(-100%);transition:transform .62s cubic-bezier(.22,1,.36,1),background .35s,color .35s,box-shadow .35s}
+.dz .nb.nb--home,.dz.nb.nb--home{transform:translateY(-100%);transition:transform .45s cubic-bezier(.22,1,.36,1),background .35s,color .35s,box-shadow .35s}
 .dz .nb.nb--home.nb--down,.dz.nb.nb--home.nb--down{transform:translateY(0)}
 
 /* the design's rects on the 1440x900 frame, and each layer's travel */
@@ -873,7 +873,7 @@ body:has(.dockstrip){padding-bottom:96px}
   .hero__art::after{background:linear-gradient(to top,rgb(6 28 39 / .82) 0%,rgb(6 28 39 / .55) 34%,rgb(6 28 39 / 0) 62%)}
   /* the same card on a phone, with a margin that reads the same at 390 as 22px
      reads at 1440 */
-  .hero__art{clip-path:inset(0 calc(var(--card,0) * .55px) 0 calc(var(--card,0) * .55px) round calc(var(--card,0) * .85px))}
+  .hero__art{clip-path:inset(calc(var(--card,0) * .55px) round calc(var(--card,0) * 1.1px))}
 }
 
 /* the opening: the picture rises into place and the site's own text block

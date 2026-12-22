@@ -28,7 +28,9 @@ export default function Nav() {
     // white on the cream beside the card
     const onScroll = () => {
       setPast(window.scrollY > window.innerHeight * 0.72);
-      setDown(window.scrollY > 6);
+      // Bakar's nav lands after the hero's pin has let go, not on the first
+      // pixel of scroll: it comes down once the card has started to leave
+      setDown(window.scrollY > window.innerHeight + 90);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });

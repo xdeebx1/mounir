@@ -18,16 +18,15 @@ export default function HeroMotion() {
       const h = window.innerHeight || 1;
       const p = Math.min(1, Math.max(0, window.scrollY / h));
       art.style.setProperty("--p", p.toFixed(4));
-      // Bakar's card: over the first 0.62 of the pinned screen the stage clips
-      // into a rounded card and the picture zooms inside it. Both are zero at
-      // the top, so the frame at rest is the approved picture, untouched.
-      const card = Math.min(1, p / 0.62);
-      art.style.setProperty("--card", (card * 22).toFixed(2));
-      art.style.setProperty("--zoom", (card * 0.12).toFixed(4));
-      // and then the card lifts off the foot of the screen while the pin is
-      // still holding, so the ground shows under it before it releases
-      const up = Math.max(0, Math.min(1, (p - 0.62) / 0.38));
-      art.style.setProperty("--up", (up * 0.12 * h).toFixed(2));
+      // Bakar's card, measured off his own site at 1440x900: the clip holds at
+      // zero for the first half of the pin, then eases to 20px on every side
+      // (40px radius) exactly as the pin runs out, and the picture zooms 1 to
+      // 1.1 across the whole pin. Both are zero at the top, so the frame at
+      // rest is the approved picture, untouched.
+      const q = Math.min(1, Math.max(0, (p - 0.5) / 0.5));
+      const eased = q < 0.5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2;
+      art.style.setProperty("--card", (eased * 20).toFixed(2));
+      art.style.setProperty("--zoom", (p * 0.1).toFixed(4));
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(run);
