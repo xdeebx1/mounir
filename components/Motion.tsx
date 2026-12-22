@@ -79,27 +79,44 @@ export default function Motion() {
           words: Array.from(el.querySelectorAll<HTMLElement>(".w")),
           t0: 0,
           tick: 0,
+          done: false,
         }));
-        const fill = (b: (typeof beats)[number]) => {
+        const inView = (b: (typeof beats)[number]) => b.el.getBoundingClientRect().top < window.innerHeight * 0.72;
+        const start = (i: number) => {
+          const b = beats[i];
+          if (!b || b.t0 || !inView(b)) return;
+          const prev = beats[i - 1];
+          if (prev && !prev.done && prev.el.getBoundingClientRect().bottom > 0) return;
+          b.t0 = performance.now();
+          b.tick = requestAnimationFrame(() => fill(b, i));
+        };
+        const fill = (b: (typeof beats)[number], i: number) => {
           b.tick = 0;
           const n = Math.floor((performance.now() - b.t0) / 110);
-          b.words.forEach((w, i) => w.classList.toggle("on", i < n));
-          if (n < b.words.length) b.tick = requestAnimationFrame(() => fill(b));
+          b.words.forEach((w, k) => w.classList.toggle("on", k < n));
+          if (n < b.words.length) {
+            b.tick = requestAnimationFrame(() => fill(b, i));
+            return;
+          }
+          b.done = true;
+          // the next beat follows the one above it, so the block reads down the
+          // page in order instead of three paragraphs filling at once
+          start(i + 1);
+        };
+        const reset = (b: (typeof beats)[number]) => {
+          b.t0 = 0;
+          b.done = false;
+          if (b.tick) cancelAnimationFrame(b.tick);
+          b.tick = 0;
+          b.words.forEach((w) => w.classList.remove("on"));
         };
         onScroll = () => {
           const vh = window.innerHeight;
-          for (const b of beats) {
+          beats.forEach((b, i) => {
             const top = b.el.getBoundingClientRect().top;
-            if (!b.t0 && top < vh * 0.72) {
-              b.t0 = performance.now();
-              b.tick = requestAnimationFrame(() => fill(b));
-            } else if (b.t0 && top > vh) {
-              b.t0 = 0;
-              if (b.tick) cancelAnimationFrame(b.tick);
-              b.tick = 0;
-              b.words.forEach((w) => w.classList.remove("on"));
-            }
-          }
+            if (b.t0 && top > vh) reset(b);
+            else if (!b.t0) start(i);
+          });
         };
         stopTicks = () => beats.forEach((b) => b.tick && cancelAnimationFrame(b.tick));
       } else {
