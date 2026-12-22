@@ -54,6 +54,10 @@ export default function OpeningPlay({ label, track }: { label: string; track: Tr
     const GESTURE = ["pointerdown", "touchstart", "keydown"] as const;
     SCROLL.forEach((e) => window.addEventListener(e, start, { passive: true, once: true }));
     GESTURE.forEach((e) => window.addEventListener(e, gesture, { passive: true, once: true }));
+    // He may have scrolled before this script was alive. Try at once: a browser
+    // that allows it starts the song here, and one that refuses falls through
+    // to the first gesture above instead of waiting for a second scroll.
+    if (window.scrollY > 0) start();
     // Choosing a song disarms the opening song for good.
     const off = subscribe((s) => {
       if (s.track && !s.track.ambient) stopListening();
