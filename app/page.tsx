@@ -56,7 +56,7 @@ const jsonLd = {
   ]
 };
 
-/* The home page is the hero and the songs, and nothing else: every other
+/* The home page is the hero, the story, and him: no song list, every other
    section is its own page now. */
 export default function Home() {
   return (
