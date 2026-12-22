@@ -822,7 +822,7 @@ body:has(.dockstrip){padding-bottom:96px}
    a margin at the sides, and the picture zooms inside it, so the crop tightens
    on him while the card forms. --card and --zoom are zero at the top of the
    page, so at rest this is the approved frame to the pixel. */
-.hero__art{clip-path:inset(0 calc(var(--card,0) * 1px) 0 calc(var(--card,0) * 1px) round calc(var(--card,0) * 1.4px))}
+.hero__art{translate:0 calc(var(--up,0) * -1px);clip-path:inset(0 calc(var(--card,0) * 1px) 0 calc(var(--card,0) * 1px) round calc(var(--card,0) * 1.4px))}
 .hero__stage{scale:calc(1 + var(--zoom,0))}
 
 /* the nav comes down as the hero starts moving, the way Bakar's does: it is off

@@ -24,6 +24,10 @@ export default function HeroMotion() {
       const card = Math.min(1, p / 0.62);
       art.style.setProperty("--card", (card * 22).toFixed(2));
       art.style.setProperty("--zoom", (card * 0.12).toFixed(4));
+      // and then the card lifts off the foot of the screen while the pin is
+      // still holding, so the ground shows under it before it releases
+      const up = Math.max(0, Math.min(1, (p - 0.62) / 0.38));
+      art.style.setProperty("--up", (up * 0.12 * h).toFixed(2));
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(run);
