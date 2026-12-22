@@ -851,8 +851,11 @@ body:has(.dockstrip){padding-bottom:96px}
 }
 
 /* the text block, the dates, the credit and the button fade out early, before
-   the layers separate much */
+   the layers separate much, and they fade with the scroll rather than on the
+   site's slow entrance transition: on Bakar's card there is no text on the
+   picture, so none may linger there */
 .dz .hero__foot,.dz .hero>.pill,.dz .hero>.credit{opacity:calc(1 - min(1,var(--p) * 2.8))}
+.hero#top .hero__foot,.hero#top>.pill,.hero#top>.credit{transition:opacity .18s linear}
 
 /* the text block, the play button and the credit sit over the picture at the
    foot of the stage, on both widths, the way the design has them */
