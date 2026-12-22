@@ -27,7 +27,9 @@ export default function OpeningPlay({ label, track }: { label: string; track: Tr
     const ambient: Track = { ...track, ambient: true };
     let armed = true;
     const SCROLL = ["scroll", "wheel"] as const;
-    const GESTURE = ["pointerdown", "touchstart", "keydown"] as const;
+    // pointerup, touchend and click carry the browser's permission; pointerdown
+    // is the earliest and can arrive a moment too soon.
+    const GESTURE = ["pointerdown", "pointerup", "touchend", "click", "keydown"] as const;
     const stopListening = () => {
       if (!armed) return;
       armed = false;
