@@ -39,7 +39,7 @@ export default function HomeStory() {
                   <figure className="home__fig">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src="/img/story/hand-sign.webp" alt="إيد محمد منير: صباعين مرفوعين والإبهام والصباع قافلين دايرة" loading="lazy" />
-                    <figcaption>نفس الحركة اللي في أيقونة الموقع</figcaption>
+                    <figcaption>حركة إيده</figcaption>
                   </figure>
                   {ink(b.words.slice(4), "home__beat home__beat--cont")}
                 </div>
