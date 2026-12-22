@@ -1,4 +1,4 @@
-import { AUDIO_BASE_URL } from "@/lib/config";
+import { FILM_BASE_URL } from "@/lib/config";
 
 /* The films. Both files live in the media repo under film/, never in this one,
    and both are served at their own 848x464 — the frame is never scaled up.
@@ -22,7 +22,7 @@ export type Film = {
   where?: string;
 };
 
-const at = (file: string) => `${AUDIO_BASE_URL}/film/${file}`;
+const at = (file: string) => `${FILM_BASE_URL}/film/${file}`;
 
 export const FILMS: Film[] = [
   {

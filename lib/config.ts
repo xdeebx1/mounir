@@ -8,9 +8,21 @@
  * To switch host later: change AUDIO_BASE_URL only. Song paths come from the
  * manifest, so no component changes.
  */
+const MEDIA_CDN = "https://cdn.jsdelivr.net/gh/xdeebx1/mounir-media";
+
+/**
+ * The songs are read from the media repo's `audio` ref, which is the ref that
+ * actually holds the 330 files: main was left with only the films and the
+ * manifest, so every song on it answered 404. The ref points at the last commit
+ * that carried the audio (e2bca55c), and it can be moved to main the day the
+ * files are back there — no component changes, one line here.
+ */
 export const AUDIO_BASE_URL =
-  process.env.NEXT_PUBLIC_AUDIO_BASE_URL ??
-  "https://cdn.jsdelivr.net/gh/xdeebx1/mounir-media@main";
+  process.env.NEXT_PUBLIC_AUDIO_BASE_URL ?? `${MEDIA_CDN}@audio`;
+
+/** The films never left main, so they keep reading from it. */
+export const FILM_BASE_URL =
+  process.env.NEXT_PUBLIC_FILM_BASE_URL ?? `${MEDIA_CDN}@main`;
 
 /** Where the manifest that maps each song to its file lives. */
 export const AUDIO_MANIFEST_URL = `${AUDIO_BASE_URL}/manifest.json`;
