@@ -66,4 +66,18 @@ export const FILMS: Film[] = [
     src: at("wadaa-younis.mp4"),
     poster: at("wadaa-younis.jpg"),
   },
+  {
+    // The clip he sent next: a 464x848 vertical file whose picture actually sits
+    // in a 464x270 strip inside it, black above and below. Kept exactly as
+    // delivered and at its own size, so the player holds it rather than
+    // stretching it up to the frame.
+    slug: "ya-baladi-ya-baladi",
+    title: "يا بلدي يا بلدي",
+    meta: "١٦ ثانية · ٢٠٢٦ · ملوّن",
+    seconds: 16.37,
+    src: at("ya-baladi-ya-baladi.mp4"),
+    poster: at("ya-baladi-ya-baladi.jpg"),
+    quote: "يا بلدي يا بلدي كان العمر يفضل كده يتشبت",
+    where: "مكتوب جوه الصورة على طول الفيلم.",
+  },
 ];
