@@ -80,4 +80,14 @@ export const FILMS: Film[] = [
     quote: "يا بلدي يا بلدي كان العمر يفضل كده يتشبت",
     where: "مكتوب جوه الصورة على طول الفيلم.",
   },
+  {
+    // The third clip: 640x480 as delivered, its picture filling the frame edge
+    // to edge, with no dead bars to trim, so it goes in at its own size.
+    slug: "ya-aliya",
+    title: "يا عليا",
+    meta: "٢١ ثانية · ٢٠٢٦ · ملوّن",
+    seconds: 21.08,
+    src: at("ya-aliya.mp4"),
+    poster: at("ya-aliya.jpg"),
+  },
 ];
