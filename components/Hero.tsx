@@ -1,7 +1,7 @@
 import { HERO } from "@/lib/content";
 import { getManifest } from "@/lib/audio";
 import { buildIndex } from "@/lib/tracks";
-import { OPENING_TRACK } from "@/lib/config";
+import { OPENING_AUDIO_URL, OPENING_TRACK } from "@/lib/config";
 import OpeningPlay from "@/components/OpeningPlay";
 import HeroArt from "@/components/HeroArt";
 
@@ -45,7 +45,7 @@ export default async function Hero() {
                 title: opening.title,
                 album: opening.albumTitle,
                 year: opening.year,
-                src: opening.src,
+                src: OPENING_AUDIO_URL,
               }
             : null
         }
