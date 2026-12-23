@@ -55,4 +55,15 @@ export const FILMS: Film[] = [
     src: at("wadaa-on.mp4"),
     poster: at("wadaa-on.jpg"),
   },
+  {
+    // ON's farewell to Younis, delivered 848x848 square: the only film in the
+    // archive that is not 848x464, so the player letterboxes it rather than
+    // cropping a frame of it.
+    slug: "wadaa-younis",
+    title: "وداعًا يونس — واتجمعوا الأحباب من تاني",
+    meta: "دقيقة و١٤ ثانية · ٢٠٢٦ · ON",
+    seconds: 74.07,
+    src: at("wadaa-younis.mp4"),
+    poster: at("wadaa-younis.jpg"),
+  },
 ];
