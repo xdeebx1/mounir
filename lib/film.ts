@@ -90,4 +90,15 @@ export const FILMS: Film[] = [
     src: at("ya-aliya.mp4"),
     poster: at("ya-aliya.jpg"),
   },
+  {
+    // The fourth clip: 640x480 as delivered, the picture filling the frame edge
+    // to edge, so no dead bars to trim. His funeral procession, with the
+    // caption the clip itself carries burned in on every frame.
+    slug: "ganazet-mohamed-mounir",
+    title: "جنازة الفنان محمد منير",
+    meta: "٢١ ثانية · ٢٠٢٦ · ملوّن",
+    seconds: 21.73,
+    src: at("ganazet-mohamed-mounir.mp4"),
+    poster: at("ganazet-mohamed-mounir.jpg"),
+  },
 ];
