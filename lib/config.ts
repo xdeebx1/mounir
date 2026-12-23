@@ -38,11 +38,10 @@ export const SITE = {
 };
 
 /**
- * The opening song: «اللي غايب (لقيتك فين)» from «الروح للروح دايماً بتحن» ٢٠١٧, track 10. It is the track
- * the player holds when the site opens, and it starts on the first scroll or
- * tap — browsers refuse audio before any interaction, so page load cannot.
- * Wired by id, not by URL: its file path comes from the manifest like every
- * other song.
+ * The opening song uses the requested recording of «مش لايق عليا» from
+ * «الروح للروح دايماً بتحن», track 1. The opening-only MP3 starts at 2:21,
+ * where the vocal begins; the full album track mapping stays unchanged.
  */
-/** Track 10 of «الروح للروح دايماً بتحن» ٢٠١٧, by catalogue coordinates. */
-export const OPENING_TRACK = { albumNo: 28, no: 10 };
+export const OPENING_TRACK = { albumNo: 28, no: 1 };
+export const OPENING_AUDIO_URL =
+  `${AUDIO_BASE_URL}/${encodeURIComponent("الروح للروح دايماً بتحن")}/${encodeURIComponent("مش لايق عليا - نسخة الافتتاحية.mp3")}`;
