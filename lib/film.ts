@@ -67,10 +67,10 @@ export const FILMS: Film[] = [
     poster: at("wadaa-younis.jpg"),
   },
   {
-    // The clip he sent next: a 464x848 vertical file whose picture actually sits
-    // in a 464x270 strip inside it, black above and below. Kept exactly as
-    // delivered and at its own size, so the player holds it rather than
-    // stretching it up to the frame.
+    // The clip he sent next arrived as a 464x848 vertical file whose picture
+    // sits in a 464x270 strip with black above and below. The dead bars are
+    // trimmed off, so the file is the picture itself at its own 464x270: never
+    // scaled up, and not a frame of it cropped.
     slug: "ya-baladi-ya-baladi",
     title: "يا بلدي يا بلدي",
     meta: "١٦ ثانية · ٢٠٢٦ · ملوّن",
